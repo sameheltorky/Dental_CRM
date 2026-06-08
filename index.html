@@ -1,0 +1,1572 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز الأسنان — CRM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sb">
+  <div class="sb-logo">
+    <div class="ico">🦷</div>
+    <h2>SmileCare CRM</h2>
+    <small>مركز الأسنان — نظام خدمة العملاء</small>
+  </div>
+  <div class="sb-sec">الرئيسية</div>
+  <div class="mi active" onclick="nav('dash',this)"><span class="ic">📊</span> لوحة التحكم</div>
+
+  <div class="sb-sec">CRM</div>
+  <div class="mi" onclick="nav('leads',this)"><span class="ic">🎯</span> العملاء المحتملون <span class="mb">12</span></div>
+  <div class="mi" onclick="nav('patients',this)"><span class="ic">👤</span> المرضى</div>
+  <div class="mi" onclick="nav('comms',this)"><span class="ic">📞</span> المكالمات والتواصل</div>
+  <div class="mi" onclick="nav('tasks',this)"><span class="ic">✅</span> مهام المتابعة <span class="mb">5</span></div>
+
+  <div class="sb-sec">المواعيد والعلاج</div>
+  <div class="mi" onclick="nav('appts',this)"><span class="ic">📅</span> جدول المواعيد</div>
+  <div class="mi" onclick="nav('treats',this)"><span class="ic">🦷</span> خطط العلاج</div>
+
+  <div class="sb-sec">الجودة</div>
+  <div class="mi" onclick="nav('complaints',this)"><span class="ic">⚠️</span> الشكاوى <span class="mb">3</span></div>
+  <div class="mi" onclick="nav('feedback',this)"><span class="ic">⭐</span> التقييمات</div>
+
+  <div class="sb-sec">الإدارة</div>
+  <div class="mi" onclick="nav('reports',this)"><span class="ic">📈</span> التقارير</div>
+  <div class="mi" onclick="nav('settings',this)"><span class="ic">⚙️</span> الإعدادات</div>
+
+  <div class="sb-sec">أدوات متقدمة</div>
+  <div class="mi" onclick="nav('waiting',this)"><span class="ic">⏳</span> قائمة الانتظار <span class="mb">28</span></div>
+  <div class="mi" onclick="nav('recall',this)"><span class="ic">📲</span> حملات Recall</div>
+  <div class="mi" onclick="nav('report-inactive',this)"><span class="ic">😴</span> مرضى غير نشطين</div>
+  <div class="mi" onclick="nav('report-complaints',this)"><span class="ic">📊</span> تقرير الشكاوى</div>
+
+  <div style="padding:16px;margin-top:auto;border-top:1px solid rgba(255,255,255,.1)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="av">م</div>
+      <div style="font-size:12px"><div style="font-weight:600;color:#fff">محمد علي</div><div style="color:rgba(255,255,255,.5)">مدير النظام</div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="tb">
+    <span id="top-title" class="tb-title">لوحة التحكم</span>
+    <div class="tb-right">
+      <select style="padding:5px 10px;border:1px solid var(--bd);border-radius:6px;font-size:12px;direction:rtl">
+        <option>جميع الفروع</option><option>فرع المعادي</option><option>فرع مدينة نصر</option><option>فرع الزمالك</option>
+      </select>
+      <button class="nb">🔔<span class="nd"></span></button>
+      <div class="tb-right" style="gap:6px"><div class="av">م</div><span style="font-size:12px;color:var(--txl)">محمد علي</span></div>
+    </div>
+  </div>
+
+  <div class="pc">
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 1: DASHBOARD
+  ═══════════════════════════════════════════ -->
+  <div id="dash" class="screen active">
+    <div class="ph"><div><h1>لوحة التحكم</h1><p>الأحد، 8 يونيو 2026 — آخر تحديث: 10:45 ص</p></div>
+      <div class="pa"><button class="btn btn-o">📤 تصدير</button><button class="btn btn-p">+ حجز سريع</button></div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="al al-er">⚠️ <strong>3 شكاوى مفتوحة</strong> تجاوزت 48 ساعة بدون حل &nbsp;<button class="btn btn-sm btn-d" onclick="nav('complaints',null)">عرض</button></div>
+    <div class="al al-wn">🎯 <strong>12 Lead</strong> لم يُتابَع عليهم منذ أكثر من 48 ساعة &nbsp;<button class="btn btn-sm btn-w" onclick="nav('leads',null)">عرض</button></div>
+
+    <!-- Stats -->
+    <div class="sg">
+      <div class="sc bl"><div class="si">📅</div><div class="sn"><h3 data-val="47">47</h3><p>مواعيد اليوم</p><div class="sc-up">↑ 12% عن أمس</div></div></div>
+      <div class="sc gr"><div class="si">✅</div><div class="sn"><h3 data-val="31">31</h3><p>مكتملة</p><div class="sc-up">↑ 8%</div></div></div>
+      <div class="sc rd"><div class="si">❌</div><div class="sn"><h3 data-val="6">6</h3><p>إلغاء / غياب</p><div class="sc-dn">↑ 2 عن أمس</div></div></div>
+      <div class="sc or"><div class="si">🎯</div><div class="sn"><h3 data-val="18">18</h3><p>Leads جديدة</p><div class="sc-up">↑ 5 عن أمس</div></div></div>
+      <div class="sc tl"><div class="si">👤</div><div class="sn"><h3 data-val="9">9</h3><p>مرضى جدد</p></div></div>
+      <div class="sc pu"><div class="si">💰</div><div class="sn"><h3 data-val="23400">23,400</h3><p>إيرادات اليوم (ج)</p><div class="sc-up">↑ 18%</div></div></div>
+    </div>
+
+    <div class="g31">
+      <!-- Bar Chart -->
+      <div class="card">
+        <div class="ch"><h3>مواعيد الأسبوع الحالي</h3><select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:3px 8px;direction:rtl"><option>المواعيد</option><option>الإيرادات</option></select></div>
+        <div class="cb">
+          <div class="bc">
+            <div class="bi"><div class="bv">38</div><div class="bf" data-h="60%" style="background:var(--inf);height:0"></div><div class="bl2">أحد</div></div>
+            <div class="bi"><div class="bv">52</div><div class="bf" data-h="82%" style="background:var(--inf);height:0"></div><div class="bl2">اثن</div></div>
+            <div class="bi"><div class="bv">45</div><div class="bf" data-h="71%" style="background:var(--inf);height:0"></div><div class="bl2">ثلا</div></div>
+            <div class="bi"><div class="bv">60</div><div class="bf" data-h="95%" style="background:var(--ac2);height:0"></div><div class="bl2">أرب</div></div>
+            <div class="bi"><div class="bv">47</div><div class="bf" data-h="74%" style="background:var(--inf);height:0"></div><div class="bl2">خمي</div></div>
+            <div class="bi"><div class="bv">30</div><div class="bf" data-h="47%" style="background:rgba(52,152,219,.4);height:0"></div><div class="bl2">جمع</div></div>
+          </div>
+          <div class="divl"><span>مقارنة الفروع</span></div>
+          <div class="hb-it"><div class="hb-lb"><span>فرع المعادي</span><span>142 موعد</span></div><div class="hb-tr"><div class="hb-fl pgb" data-w="78%" style="background:var(--inf);width:0"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>فرع مدينة نصر</span><span>118 موعد</span></div><div class="hb-tr"><div class="hb-fl pgb" data-w="65%" style="background:var(--ok);width:0"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>فرع الزمالك</span><span>92 موعد</span></div><div class="hb-tr"><div class="hb-fl pgb" data-w="51%" style="background:var(--wn);width:0"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div>
+        <!-- Donut: Lead Sources -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>مصادر العملاء</h3></div>
+          <div class="cb" style="text-align:center">
+            <div class="dn-wrap">
+              <svg class="dn-svg" width="130" height="130" viewBox="0 0 130 130">
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#e8ecf0" stroke-width="18"/>
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#3498db" stroke-width="18" stroke-dasharray="126 188" stroke-dashoffset="0"/>
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#2ecc71" stroke-width="18" stroke-dasharray="75 239" stroke-dashoffset="-126"/>
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#f39c12" stroke-width="18" stroke-dasharray="50 264" stroke-dashoffset="-201"/>
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#e74c3c" stroke-width="18" stroke-dasharray="63 251" stroke-dashoffset="-251"/>
+              </svg>
+              <div class="dn-ctr"><div class="dn-big">314</div><div class="dn-sm">هذا الشهر</div></div>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:12px;text-align:right">
+              <div style="display:flex;justify-content:space-between"><span>🔵 فيسبوك</span><span><b>40%</b></span></div>
+              <div style="display:flex;justify-content:space-between"><span>🟢 إنستجرام</span><span><b>24%</b></span></div>
+              <div style="display:flex;justify-content:space-between"><span>🟡 إحالة مريض</span><span><b>16%</b></span></div>
+              <div style="display:flex;justify-content:space-between"><span>🔴 جوجل</span><span><b>20%</b></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts summary -->
+        <div class="card">
+          <div class="ch"><h3>تنبيهات عاجلة</h3></div>
+          <div class="cb" style="padding:10px 16px">
+            <div class="mc"><div class="mc-ic" style="background:rgba(231,76,60,.1);color:var(--er)">⚠️</div><div><div style="font-size:13px;font-weight:600">تقييم 1 نجمة</div><div style="font-size:12px;color:var(--txl)">د. أحمد — فرع المعادي</div></div></div>
+            <div class="mc"><div class="mc-ic" style="background:rgba(243,156,18,.1);color:var(--wn)">🎯</div><div><div style="font-size:13px;font-weight:600">Lead بدون رد 72 ساعة</div><div style="font-size:12px;color:var(--txl)">سارة محمد — فيسبوك</div></div></div>
+            <div class="mc"><div class="mc-ic" style="background:rgba(52,152,219,.1);color:var(--inf)">📋</div><div><div style="font-size:13px;font-weight:600">جلسة تقويم متأخرة</div><div style="font-size:12px;color:var(--txl)">مريم علي — الجلسة 4/6</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Schedule -->
+    <div class="card">
+      <div class="ch"><h3>📅 مواعيد اليوم</h3><div style="display:flex;gap:6px"><span class="badge b-ok">31 مكتملة</span><span class="badge b-wn">4 قادمة</span><span class="badge b-er">3 غياب</span></div></div>
+      <div class="tw">
+        <table>
+          <tr><th>الوقت</th><th>المريض</th><th>الطبيب</th><th>الفرع</th><th>نوع الموعد</th><th>الحالة</th><th></th></tr>
+          <tr><td>09:00</td><td><a href="#" onclick="showPatient('أحمد محمد سعيد','PT-CAI-2026-0042','01012345678','قيد العلاج','المعادي');return false" style="color:var(--ac2);font-weight:600">أحمد محمد سعيد</a></td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-pr">تقويم</span></td><td><span class="badge b-ok">مكتمل</span></td><td><button class="btn btn-sm btn-o">📋</button></td></tr>
+          <tr><td>09:30</td><td><a href="#" onclick="showPatient('نهال إبراهيم','PT-NSR-2026-0018','01098765432','حجز موعد','مدينة نصر');return false" style="color:var(--ac2);font-weight:600">نهال إبراهيم</a></td><td>د. كريم منصور</td><td>مدينة نصر</td><td><span class="badge b-inf">حشو</span></td><td><span class="badge b-ok">مكتمل</span></td><td><button class="btn btn-sm btn-o">📋</button></td></tr>
+          <tr><td>10:00</td><td><a href="#" onclick="showPatient('محمود خالد','PT-ZML-2026-0007','01155556666','بدأ علاج','الزمالك');return false" style="color:var(--ac2);font-weight:600">محمود خالد</a></td><td>د. سلمى رضا</td><td>الزمالك</td><td><span class="badge b-pu">زراعة</span></td><td><span class="badge b-ac">وصل ✓</span></td><td><button class="btn btn-sm btn-o">📋</button></td></tr>
+          <tr style="background:rgba(231,76,60,.03)"><td>10:30</td><td style="color:var(--er)">علي حسن عمر</td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-sec">كشف</span></td><td><span class="badge b-er">غياب</span></td><td><button class="btn btn-sm btn-o">📞 اتصال</button></td></tr>
+          <tr><td>11:00</td><td><a href="#" style="color:var(--ac2);font-weight:600">فاطمة أحمد</a></td><td>د. كريم منصور</td><td>مدينة نصر</td><td><span class="badge b-wn">تنظيف</span></td><td><span class="badge b-wn">قادم</span></td><td><button class="btn btn-sm btn-p">تأكيد</button></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 2: LEADS
+  ═══════════════════════════════════════════ -->
+  <div id="leads" class="screen">
+    <div class="ph"><div><h1>🎯 العملاء المحتملون</h1><p>إدارة وتحويل Leads إلى مرضى</p></div>
+      <div class="pa"><button class="btn btn-o">📊 تقرير</button><button class="btn btn-p">+ Lead جديد</button></div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc bl"><div class="si">🎯</div><div class="sn"><h3>156</h3><p>إجمالي هذا الشهر</p></div></div>
+      <div class="sc gr"><div class="si">✅</div><div class="sn"><h3>68</h3><p>تحول إلى مريض</p><div class="sc-up">نسبة 44%</div></div></div>
+      <div class="sc or"><div class="si">⏳</div><div class="sn"><h3>52</h3><p>قيد المتابعة</p></div></div>
+      <div class="sc rd"><div class="si">❌</div><div class="sn"><h3>36</h3><p>خسرناهم</p><div class="sc-dn">نسبة 23%</div></div></div>
+    </div>
+
+    <!-- Funnel -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="ch"><h3>مسار تحويل العملاء</h3></div>
+      <div class="cb">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:90px;font-size:12px;color:var(--txl)">استفسار</span><div style="flex:1;background:rgba(52,152,219,.2);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--inf)">156 عميل (100%)</div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:90px;font-size:12px;color:var(--txl)">تم التواصل</span><div style="flex:.85;background:rgba(0,180,216,.2);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ac)">133 عميل (85%)</div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:90px;font-size:12px;color:var(--txl)">اهتمام</span><div style="flex:.65;background:rgba(243,156,18,.2);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--wn)">102 عميل (65%)</div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:90px;font-size:12px;color:var(--txl)">حجز موعد</span><div style="flex:.52;background:rgba(46,204,113,.2);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ok)">81 عميل (52%)</div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:90px;font-size:12px;color:var(--txl)">تحويل</span><div style="flex:.44;background:rgba(46,204,113,.4);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600;color:#27ae60">68 عميل (44%)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>قائمة Leads</h3><span style="font-size:12px;color:var(--txl)">156 عميل محتمل</span></div>
+      <div class="cb">
+        <div class="fb">
+          <div class="sw"><span class="si2">🔍</span><input class="search-input" placeholder="بحث بالاسم أو الهاتف..." style="width:220px"></div>
+          <select><option>كل الحالات</option><option>جديد</option><option>تم التواصل</option><option>اهتمام</option><option>حجز</option><option>خسرناه</option></select>
+          <select><option>كل المصادر</option><option>فيسبوك</option><option>إنستجرام</option><option>إحالة</option><option>جوجل</option></select>
+          <select><option>كل الفروع</option><option>المعادي</option><option>مدينة نصر</option><option>الزمالك</option></select>
+        </div>
+        <div class="tw">
+          <table>
+            <tr><th>الاسم</th><th>الهاتف</th><th>المصدر</th><th>الاهتمام</th><th>الفرع</th><th>المسؤول</th><th>رحلة العميل</th><th>الحالة</th><th></th></tr>
+            <tr>
+              <td><div style="font-weight:600">سارة محمود</div><div style="font-size:11px;color:var(--txl)">منذ 3 أيام</div></td>
+              <td>01012345001</td><td><span class="badge b-inf">📘 فيسبوك</span></td><td>تقويم أسنان</td><td>المعادي</td>
+              <td><div class="avl" style="background:#9b59b6;width:28px;height:28px;font-size:11px">نو</div></td>
+              <td>
+                <div class="lj" style="min-width:200px">
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">استفسار</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">تواصل</div></div>
+                  <div class="ls cur"><div class="ld">◉</div><div class="ll">اهتمام</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">حجز</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">تحويل</div></div>
+                </div>
+              </td>
+              <td><span class="badge b-wn">اهتمام</span></td>
+              <td><button class="btn btn-sm btn-p">📞 متابعة</button></td>
+            </tr>
+            <tr>
+              <td><div style="font-weight:600;color:var(--er)">خالد عمر ⚠️</div><div style="font-size:11px;color:var(--er)">72 ساعة بدون رد</div></td>
+              <td>01098765001</td><td><span class="badge b-ok">📸 إنستجرام</span></td><td>زراعة أسنان</td><td>مدينة نصر</td>
+              <td><div class="avl" style="background:#e74c3c;width:28px;height:28px;font-size:11px">أم</div></td>
+              <td>
+                <div class="lj" style="min-width:200px">
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">استفسار</div></div>
+                  <div class="ls cur"><div class="ld">◉</div><div class="ll">تواصل</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">اهتمام</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">حجز</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">تحويل</div></div>
+                </div>
+              </td>
+              <td><span class="badge b-er">عاجل</span></td>
+              <td><button class="btn btn-sm btn-d">📞 اتصال</button></td>
+            </tr>
+            <tr>
+              <td><div style="font-weight:600">منى حسين</div><div style="font-size:11px;color:var(--txl)">اليوم</div></td>
+              <td>01155556001</td><td><span class="badge b-sec">👥 إحالة</span></td><td>تبييض</td><td>الزمالك</td>
+              <td><div class="avl" style="background:#27ae60;width:28px;height:28px;font-size:11px">سا</div></td>
+              <td>
+                <div class="lj" style="min-width:200px">
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">استفسار</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">تواصل</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">اهتمام</div></div>
+                  <div class="ls cur"><div class="ld">◉</div><div class="ll">حجز</div></div>
+                  <div class="ls"><div class="ld">○</div><div class="ll">تحويل</div></div>
+                </div>
+              </td>
+              <td><span class="badge b-pr">حجز موعد</span></td>
+              <td><button class="btn btn-sm btn-s">✅ تحويل</button></td>
+            </tr>
+            <tr style="background:rgba(46,204,113,.03)">
+              <td><div style="font-weight:600">عمر فاروق</div></td>
+              <td>01233334001</td><td><span class="badge b-er">🔴 جوجل</span></td><td>تقويم</td><td>المعادي</td>
+              <td><div class="avl" style="background:#3498db;width:28px;height:28px;font-size:11px">نو</div></td>
+              <td>
+                <div class="lj" style="min-width:200px">
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">استفسار</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">تواصل</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">اهتمام</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">حجز</div></div>
+                  <div class="ls done"><div class="ld">✓</div><div class="ll">تحويل</div></div>
+                </div>
+              </td>
+              <td><span class="badge b-ok">تحويل ✓</span></td>
+              <td><button class="btn btn-sm btn-o">👤 ملف</button></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 3: PATIENTS LIST
+  ═══════════════════════════════════════════ -->
+  <div id="patients" class="screen">
+    <div class="ph"><div><h1>👤 المرضى</h1><p>1,842 مريض مسجل في جميع الفروع</p></div>
+      <div class="pa"><button class="btn btn-o">📤 تصدير</button><button class="btn btn-p">+ مريض جديد</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc bl"><div class="si">👥</div><div class="sn"><h3>1,842</h3><p>إجمالي المرضى</p></div></div>
+      <div class="sc gr"><div class="si">🆕</div><div class="sn"><h3>94</h3><p>جدد هذا الشهر</p></div></div>
+      <div class="sc or"><div class="si">🔄</div><div class="sn"><h3>312</h3><p>قيد العلاج</p></div></div>
+      <div class="sc rd"><div class="si">😴</div><div class="sn"><h3>287</h3><p>غير نشطين +6 شهور</p></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>قائمة المرضى</h3></div>
+      <div class="cb">
+        <div class="fb">
+          <div class="sw"><span class="si2">🔍</span><input class="search-input" placeholder="اسم أو هاتف أو رقم مريض..." style="width:240px"></div>
+          <select><option>كل الحالات</option><option>جديد</option><option>قيد العلاج</option><option>مكتمل</option><option>غير نشط</option></select>
+          <select><option>كل الفروع</option><option>المعادي</option><option>مدينة نصر</option><option>الزمالك</option></select>
+          <select><option>كل الأطباء</option><option>د. مريم الشافعي</option><option>د. كريم منصور</option><option>د. سلمى رضا</option></select>
+        </div>
+        <div class="tw">
+          <table>
+            <tr><th>رقم المريض</th><th>الاسم</th><th>الهاتف</th><th>الفرع</th><th>آخر زيارة</th><th>المبلغ المستحق</th><th>الحالة</th><th></th></tr>
+            <tr>
+              <td style="font-family:monospace;font-size:12px;color:var(--txl)">PT-CAI-2026-0042</td>
+              <td><a href="#" onclick="showPatient('أحمد محمد سعيد','PT-CAI-2026-0042','01012345678','قيد العلاج','المعادي');return false" style="color:var(--ac2);font-weight:600">أحمد محمد سعيد</a></td>
+              <td>01012345678</td><td>المعادي</td><td>06/06/2026</td><td style="color:var(--er);font-weight:600">1,200 ج</td><td><span class="badge b-wn">قيد العلاج</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-o">📋</button><button class="btn btn-sm btn-p">📅</button></div></td>
+            </tr>
+            <tr>
+              <td style="font-family:monospace;font-size:12px;color:var(--txl)">PT-NSR-2025-0891</td>
+              <td><a href="#" onclick="showPatient('نهال إبراهيم','PT-NSR-2025-0891','01098765432','مكتمل','مدينة نصر');return false" style="color:var(--ac2);font-weight:600">نهال إبراهيم</a></td>
+              <td>01098765432</td><td>مدينة نصر</td><td>08/06/2026</td><td style="color:var(--ok);font-weight:600">0 ج</td><td><span class="badge b-ok">مكتمل</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-o">📋</button><button class="btn btn-sm btn-p">📅</button></div></td>
+            </tr>
+            <tr>
+              <td style="font-family:monospace;font-size:12px;color:var(--txl)">PT-ZML-2024-0312</td>
+              <td><a href="#" style="color:var(--ac2);font-weight:600">محمود خالد</a></td>
+              <td>01155556666</td><td>الزمالك</td><td>01/06/2026</td><td style="color:var(--er);font-weight:600">8,500 ج</td><td><span class="badge b-wn">قيد العلاج</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-o">📋</button><button class="btn btn-sm btn-p">📅</button></div></td>
+            </tr>
+            <tr style="background:rgba(231,76,60,.03)">
+              <td style="font-family:monospace;font-size:12px;color:var(--txl)">PT-CAI-2024-0156</td>
+              <td><span style="color:var(--txl)">علي حسن عمر</span></td>
+              <td>01233334567</td><td>المعادي</td><td style="color:var(--er)">12/12/2025</td><td>0 ج</td><td><span class="badge b-sec">غير نشط</span></td>
+              <td><button class="btn btn-sm btn-w">📲 Recall</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:monospace;font-size:12px;color:var(--txl)">PT-NSR-2026-0094</td>
+              <td><a href="#" style="color:var(--ac2);font-weight:600">فاطمة أحمد</a></td>
+              <td>01066667777</td><td>مدينة نصر</td><td>08/06/2026</td><td>0 ج</td><td><span class="badge b-inf">جديد</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-o">📋</button><button class="btn btn-sm btn-p">📅</button></div></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 4: PATIENT PROFILE
+  ═══════════════════════════════════════════ -->
+  <div id="pt-profile" class="screen">
+    <div class="ph">
+      <div><h1>ملف المريض</h1><p>عرض كامل لبيانات ونشاط المريض</p></div>
+      <div class="pa">
+        <button class="btn btn-o" onclick="nav('patients',null)">← رجوع</button>
+        <button class="btn btn-o">🖨️ طباعة</button>
+        <button class="btn btn-p">📅 حجز موعد</button>
+      </div>
+    </div>
+
+    <!-- Patient Header -->
+    <div class="pth">
+      <div class="ptav" id="pt-name-av">أح</div>
+      <div style="flex:1">
+        <div style="font-size:20px;font-weight:700" id="pt-name">أحمد محمد سعيد</div>
+        <div style="font-size:13px;opacity:.8;margin:3px 0" id="pt-code">PT-CAI-2026-0042</div>
+        <div class="pt-meta">
+          <div class="pt-mi"><span id="pt-phone">01012345678</span>الهاتف</div>
+          <div class="pt-mi"><span id="pt-status">قيد العلاج</span>الحالة</div>
+          <div class="pt-mi"><span id="pt-branch">المعادي</span>الفرع</div>
+          <div class="pt-mi"><span>32 سنة — ذكر</span>العمر</div>
+          <div class="pt-mi"><span>A+</span>فصيلة الدم</div>
+          <div class="pt-mi"><span>بنسلين</span>حساسية</div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:28px;font-weight:700">4.2</div>
+        <div class="sts">★★★★☆</div>
+        <div style="font-size:11px;opacity:.7;margin-top:3px">تقييمه الشخصي</div>
+      </div>
+    </div>
+
+    <!-- Mini Stats -->
+    <div class="sg" style="grid-template-columns:repeat(5,1fr);margin-bottom:18px">
+      <div class="sc bl"><div class="si" style="font-size:16px">📅</div><div class="sn"><h3 style="font-size:20px">14</h3><p>إجمالي زياراته</p></div></div>
+      <div class="sc or"><div class="si" style="font-size:16px">🦷</div><div class="sn"><h3 style="font-size:20px">2</h3><p>خطط علاج نشطة</p></div></div>
+      <div class="sc gr"><div class="si" style="font-size:16px">💰</div><div class="sn"><h3 style="font-size:20px">4,800</h3><p>مدفوع (ج)</p></div></div>
+      <div class="sc rd"><div class="si" style="font-size:16px">💳</div><div class="sn"><h3 style="font-size:20px">1,200</h3><p>مستحق (ج)</p></div></div>
+      <div class="sc tl"><div class="si" style="font-size:16px">⭐</div><div class="sn"><h3 style="font-size:20px">4.2</h3><p>متوسط تقييمه</p></div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs pt-tabs">
+      <div class="tab active" id="t-info" onclick="switchTab('t-info','p-info','pt-tabs')">📋 البيانات</div>
+      <div class="tab" id="t-appts" onclick="switchTab('t-appts','p-appts','pt-tabs')">📅 المواعيد</div>
+      <div class="tab" id="t-treats" onclick="switchTab('t-treats','p-treats','pt-tabs')">🦷 خطط العلاج</div>
+      <div class="tab" id="t-comms" onclick="switchTab('t-comms','p-comms','pt-tabs')">📞 التواصل</div>
+      <div class="tab" id="t-pay" onclick="switchTab('t-pay','p-pay','pt-tabs')">💰 المالية</div>
+    </div>
+
+    <!-- Tab: Info -->
+    <div class="tp active" id="p-info">
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>البيانات الشخصية</h3><button class="btn btn-sm btn-o">✏️ تعديل</button></div>
+          <div class="cb">
+            <ul class="il">
+              <li><span class="lbl">الاسم الكامل</span><span class="val">أحمد محمد سعيد</span></li>
+              <li><span class="lbl">تاريخ الميلاد</span><span class="val">15/03/1994 (32 سنة)</span></li>
+              <li><span class="lbl">الجنس</span><span class="val">ذكر</span></li>
+              <li><span class="lbl">رقم الهوية</span><span class="val">29403150XXXXX</span></li>
+              <li><span class="lbl">الهاتف</span><span class="val">01012345678</span></li>
+              <li><span class="lbl">واتساب</span><span class="val">01012345678</span></li>
+              <li><span class="lbl">البريد الإلكتروني</span><span class="val">ahmed@email.com</span></li>
+              <li><span class="lbl">مصدر التسجيل</span><span class="val">📘 فيسبوك</span></li>
+              <li><span class="lbl">تاريخ التسجيل</span><span class="val">10/01/2026</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><h3>البيانات الطبية</h3></div>
+          <div class="cb">
+            <ul class="il">
+              <li><span class="lbl">فصيلة الدم</span><span class="val" style="color:var(--er);font-weight:700">A+</span></li>
+              <li><span class="lbl">الحساسيات</span><span class="val" style="color:var(--er)">⚠️ بنسلين</span></li>
+              <li><span class="lbl">الأمراض المزمنة</span><span class="val">ضغط دم (تحت سيطرة)</span></li>
+              <li><span class="lbl">الأدوية الحالية</span><span class="val">Aspirin 100mg</span></li>
+            </ul>
+            <div style="margin-top:12px;padding:10px;background:#fff8e1;border-radius:8px;font-size:12px">
+              <strong>ملاحظة طبية:</strong> يخشى من الحقن — يحتاج جلسة تهدئة مسبقة
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Appointments -->
+    <div class="tp" id="p-appts">
+      <div class="card"><div class="ch"><h3>سجل المواعيد</h3><button class="btn btn-sm btn-p">+ موعد جديد</button></div>
+        <div class="tw"><table>
+          <tr><th>التاريخ</th><th>الطبيب</th><th>الفرع</th><th>نوع الموعد</th><th>الشكوى</th><th>الحالة</th></tr>
+          <tr><td>08/06/2026</td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-wn">تقويم — جلسة 4</span></td><td>تعديل أسلاك</td><td><span class="badge b-ok">مكتمل</span></td></tr>
+          <tr><td>25/05/2026</td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-wn">تقويم — جلسة 3</span></td><td>متابعة</td><td><span class="badge b-ok">مكتمل</span></td></tr>
+          <tr style="background:rgba(231,76,60,.03)"><td>10/05/2026</td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-wn">تقويم</span></td><td>—</td><td><span class="badge b-er">غياب</span></td></tr>
+          <tr><td>20/06/2026</td><td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-wn">تقويم — جلسة 5</span></td><td>—</td><td><span class="badge b-inf">قادم</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- Tab: Treatments -->
+    <div class="tp" id="p-treats">
+      <div class="card"><div class="ch"><h3>خطط العلاج</h3><button class="btn btn-sm btn-p">+ خطة جديدة</button></div>
+        <div class="cb">
+          <div style="border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div><strong>تقويم الأسنان الكامل</strong> <span class="badge b-wn" style="margin-right:8px">نشطة</span></div>
+              <div style="font-size:12px;color:var(--txl)">د. مريم الشافعي | 10/01/2026</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+              <div style="text-align:center"><div style="font-size:18px;font-weight:700">6</div><div style="font-size:11px;color:var(--txl)">جلسات إجمالي</div></div>
+              <div style="text-align:center"><div style="font-size:18px;font-weight:700;color:var(--ok)">4</div><div style="font-size:11px;color:var(--txl)">منجزة</div></div>
+              <div style="text-align:center"><div style="font-size:18px;font-weight:700;color:var(--wn)">2</div><div style="font-size:11px;color:var(--txl)">متبقية</div></div>
+            </div>
+            <div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>التقدم</span><span>67%</span></div><div class="pg"><div class="pgb" style="background:var(--ok);width:67%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
+              <span>التكلفة: <strong>6,000 ج</strong></span><span>مدفوع: <strong style="color:var(--ok)">4,800 ج</strong></span><span>مستحق: <strong style="color:var(--er)">1,200 ج</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Communications -->
+    <div class="tp" id="p-comms">
+      <div class="card"><div class="ch"><h3>سجل التواصل</h3><button class="btn btn-sm btn-p">+ تسجيل تواصل</button></div>
+        <div class="cb">
+          <div class="ci2"><div class="cic c-wa">💬</div><div style="flex:1"><div class="cn2">واتساب — تأكيد موعد</div><div class="cd">تم إرسال تأكيد موعد 08/06 الساعة 9:00 ص</div></div><div style="font-size:11px;color:var(--txl)">07/06 8:00 م</div></div>
+          <div class="ci2"><div class="cic c-out">📞</div><div style="flex:1"><div class="cn2">مكالمة صادرة — متابعة غياب</div><div class="cd">تم الاتصال — عذر مرضي — أُعيد الجدول</div></div><div style="font-size:11px;color:var(--txl)">10/05 11:00 ص</div></div>
+          <div class="ci2"><div class="cic c-in">📞</div><div style="flex:1"><div class="cn2">مكالمة واردة — استفسار عن السعر</div><div class="cd">تم الرد وإرسال عرض السعر</div></div><div style="font-size:11px;color:var(--txl)">08/01 2:30 م</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Financial -->
+    <div class="tp" id="p-pay">
+      <div class="card"><div class="ch"><h3>الملخص المالي</h3></div>
+        <div class="cb">
+          <div class="g3" style="margin-bottom:16px">
+            <div style="text-align:center;padding:14px;background:#f8fafc;border-radius:8px"><div style="font-size:22px;font-weight:700">6,000 ج</div><div style="font-size:12px;color:var(--txl)">إجمالي خطط العلاج</div></div>
+            <div style="text-align:center;padding:14px;background:rgba(46,204,113,.08);border-radius:8px"><div style="font-size:22px;font-weight:700;color:var(--ok)">4,800 ج</div><div style="font-size:12px;color:var(--txl)">إجمالي المدفوع</div></div>
+            <div style="text-align:center;padding:14px;background:rgba(231,76,60,.08);border-radius:8px"><div style="font-size:22px;font-weight:700;color:var(--er)">1,200 ج</div><div style="font-size:12px;color:var(--txl)">المبلغ المستحق</div></div>
+          </div>
+          <table><tr><th>التاريخ</th><th>الخدمة</th><th>المبلغ</th><th>طريقة الدفع</th><th>الإيصال</th></tr>
+            <tr><td>08/06/2026</td><td>جلسة تقويم #4</td><td>800 ج</td><td>كاش</td><td style="font-family:monospace;font-size:11px">RCP-20260608-001</td></tr>
+            <tr><td>25/05/2026</td><td>جلسة تقويم #3</td><td>800 ج</td><td>فيزا</td><td style="font-family:monospace;font-size:11px">RCP-20260525-003</td></tr>
+            <tr><td>10/04/2026</td><td>تركيب جهاز تقويم</td><td>3,200 ج</td><td>تحويل بنكي</td><td style="font-family:monospace;font-size:11px">RCP-20260410-002</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: APPOINTMENTS -->
+  <div id="appts" class="screen">
+    <div class="ph"><div><h1>&#128197; جدول المواعيد</h1><p>الأسبوع الحالي 8-13 يونيو 2026</p></div>
+      <div class="pa"><button class="btn btn-o">&larr; السابق</button><button class="btn btn-o">التالي &rarr;</button><button class="btn btn-p">+ موعد جديد</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
+      <div class="sc bl"><div class="si">&#128197;</div><div class="sn"><h3>47</h3><p>اليوم</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>31</h3><p>مؤكدة</p></div></div>
+      <div class="sc or"><div class="si">&#9203;</div><div class="sn"><h3>10</h3><p>انتظار</p></div></div>
+      <div class="sc rd"><div class="si">&#10007;</div><div class="sn"><h3>4</h3><p>ملغية</p></div></div>
+      <div class="sc pu"><div class="si">&#128100;</div><div class="sn"><h3>2</h3><p>في العيادة الآن</p></div></div>
+    </div>
+    <div class="card">
+      <div class="ch">
+        <div style="display:flex;gap:8px"><span class="badge b-ok">&#9632; مؤكد</span><span class="badge b-inf">&#9632; محجوز</span><span class="badge b-ac">&#9632; وصل</span><span class="badge b-er">&#9632; ملغي</span></div>
+        <div style="display:flex;gap:8px">
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الأطباء</option><option>د. مريم الشافعي</option><option>د. كريم منصور</option><option>د. سلمى رضا</option></select>
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الفروع</option><option>المعادي</option><option>مدينة نصر</option><option>الزمالك</option></select>
+        </div>
+      </div>
+      <div class="cb" style="padding:0;overflow-x:auto">
+        <div class="cal">
+          <div class="cal-head">
+            <div class="cal-hd"></div>
+            <div class="cal-hd">أحد<br><small>8 يونيو</small></div>
+            <div class="cal-hd" style="background:rgba(0,119,182,.08);color:var(--ac2)">اثنين ★<br><small>9 يونيو</small></div>
+            <div class="cal-hd">ثلاثاء<br><small>10 يونيو</small></div>
+            <div class="cal-hd">أربعاء<br><small>11 يونيو</small></div>
+            <div class="cal-hd">خميس<br><small>12 يونيو</small></div>
+            <div class="cal-hd">جمعة<br><small>13 يونيو</small></div>
+          </div>
+          <div class="cal-body">
+            <div class="cal-t">09:00</div>
+            <div class="cal-c"><div class="ev cf">أحمد سعيد<br>د.مريم - تقويم</div></div>
+            <div class="cal-c"><div class="ev sc2">نهال إبراهيم<br>د.كريم - حشو</div></div>
+            <div class="cal-c"><div class="ev cf">محمود خالد<br>د.سلمى - زراعة</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-c"><div class="ev sc2">سارة علي<br>د.مريم - كشف</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-t">09:30</div>
+            <div class="cal-c"><div class="ev cn">علي حسن - غياب</div></div>
+            <div class="cal-c"><div class="ev cf">هنا محمد<br>د.كريم - تنظيف</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-c"><div class="ev ci">منى حسين &#10003;</div></div>
+            <div class="cal-c"><div class="ev cf">عمر أحمد - حشو</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-t">10:00</div>
+            <div class="cal-c"><div class="ev ci">محمود خالد &#10003;</div></div>
+            <div class="cal-c"><div class="ev sc2">رانيا سامي - كشف</div></div>
+            <div class="cal-c"><div class="ev cf">فاطمة أحمد - تقويم</div></div>
+            <div class="cal-c"><div class="ev sc2">خالد يوسف - كشف</div></div>
+            <div class="cal-c"></div><div class="cal-c"></div>
+            <div class="cal-t">10:30</div>
+            <div class="cal-c"></div>
+            <div class="cal-c"><div class="ev cf">أمر سعد - زراعة</div></div>
+            <div class="cal-c"><div class="ev cn">نادر - ملغي</div></div>
+            <div class="cal-c"><div class="ev cf">لمياء - تبييض</div></div>
+            <div class="cal-c"><div class="ev sc2">إياد - حشو</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-t">11:00</div>
+            <div class="cal-c"><div class="ev sc2">فاطمة - تنظيف</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-c"><div class="ev cf">أحمد علي - متابعة</div></div>
+            <div class="cal-c"></div>
+            <div class="cal-c"><div class="ev cf">سلوى - زراعة</div></div>
+            <div class="cal-c"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: TREATMENT PLANS -->
+  <div id="treats" class="screen">
+    <div class="ph"><div><h1>&#129463; خطط العلاج</h1></div>
+      <div class="pa"><button class="btn btn-o">&#128228; تصدير</button><button class="btn btn-p">+ خطة جديدة</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc bl"><div class="si">&#128203;</div><div class="sn"><h3>312</h3><p>نشطة</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>1,205</h3><p>مكتملة</p></div></div>
+      <div class="sc or"><div class="si">&#128176;</div><div class="sn"><h3>284,600</h3><p>إيرادات مستحقة (ج)</p></div></div>
+      <div class="sc pu"><div class="si">&#129463;</div><div class="sn"><h3>4,891</h3><p>جلسة هذا الشهر</p></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>قائمة خطط العلاج</h3></div>
+      <div class="cb">
+        <div class="fb">
+          <input placeholder="بحث..." style="padding:7px 11px;border:1px solid var(--bd);border-radius:6px">
+          <select style="padding:7px 11px;border:1px solid var(--bd);border-radius:6px"><option>كل الحالات</option><option>نشطة</option><option>مكتملة</option></select>
+          <select style="padding:7px 11px;border:1px solid var(--bd);border-radius:6px"><option>كل الخدمات</option><option>تقويم</option><option>زراعة</option><option>حشو</option></select>
+        </div>
+        <div class="tw"><table>
+          <tr><th>المريض</th><th>الطبيب</th><th>الفرع</th><th>العلاج</th><th>الجلسات</th><th>التقدم</th><th>التكلفة</th><th>المستحق</th><th>الحالة</th><th></th></tr>
+          <tr>
+            <td><a href="#" onclick="nav('treat-detail',null);return false" style="color:var(--ac2);font-weight:600">أحمد محمد سعيد</a></td>
+            <td>د. مريم الشافعي</td><td>المعادي</td><td><span class="badge b-wn">تقويم كامل</span></td><td>4/6</td>
+            <td><div class="pg" style="width:80px"><div class="pgb" style="background:var(--ok);width:67%"></div></div><small style="color:var(--txl)">67%</small></td>
+            <td>6,000 ج</td><td style="color:var(--er);font-weight:600">1,200 ج</td><td><span class="badge b-wn">نشطة</span></td><td><button class="btn btn-sm btn-o">عرض</button></td>
+          </tr>
+          <tr>
+            <td><a href="#" style="color:var(--ac2);font-weight:600">محمود خالد</a></td>
+            <td>د. سلمى رضا</td><td>الزمالك</td><td><span class="badge b-pu">زراعة × 3</span></td><td>2/8</td>
+            <td><div class="pg" style="width:80px"><div class="pgb" style="background:var(--inf);width:25%"></div></div><small style="color:var(--txl)">25%</small></td>
+            <td>24,000 ج</td><td style="color:var(--er);font-weight:600">8,500 ج</td><td><span class="badge b-wn">نشطة</span></td><td><button class="btn btn-sm btn-o">عرض</button></td>
+          </tr>
+          <tr>
+            <td><a href="#" style="color:var(--ac2);font-weight:600">نهال إبراهيم</a></td>
+            <td>د. كريم منصور</td><td>مدينة نصر</td><td><span class="badge b-inf">حشو × 4</span></td><td>4/4</td>
+            <td><div class="pg" style="width:80px"><div class="pgb" style="background:var(--ok);width:100%"></div></div><small style="color:var(--txl)">100%</small></td>
+            <td>3,200 ج</td><td style="color:var(--ok);font-weight:600">0 ج</td><td><span class="badge b-ok">مكتملة</span></td><td><button class="btn btn-sm btn-o">عرض</button></td>
+          </tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 7: TREATMENT DETAIL + DENTAL CHART -->
+  <div id="treat-detail" class="screen">
+    <div class="ph"><div><h1>&#129463; خطة علاج — أحمد محمد سعيد</h1><p>PLAN-2026-0042 | د. مريم الشافعي</p></div>
+      <div class="pa">
+        <button class="btn btn-o" onclick="nav('treats',null)">&#8592; رجوع</button>
+        <button class="btn btn-o">&#128424; عرض سعر</button>
+        <button class="btn btn-p">+ بند جديد</button>
+      </div>
+    </div>
+    <div class="g31">
+      <div>
+        <div class="card">
+          <div class="ch"><h3>&#129463; خريطة الأسنان (انقر للتغيير)</h3></div>
+          <div class="cb">
+            <div class="dc">
+              <div style="font-size:11px;color:var(--txl);margin-bottom:8px">الفك العلوي</div>
+              <div class="dc-row">
+                <svg class="th" onclick="toothClick(this,'18')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">18</text></svg>
+                <svg class="th" onclick="toothClick(this,'17')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">17</text></svg>
+                <svg class="th" onclick="toothClick(this,'16')" data-state="done" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">16</text></svg>
+                <svg class="th" onclick="toothClick(this,'15')" data-state="needs" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#ffebee" stroke="#e57373" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">15</text></svg>
+                <svg class="th" onclick="toothClick(this,'14')" data-state="needs" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#ffebee" stroke="#e57373" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">14</text></svg>
+                <svg class="th" onclick="toothClick(this,'13')" data-state="inprogress" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#fff8e1" stroke="#ffb74d" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">13</text></svg>
+                <svg class="th" onclick="toothClick(this,'12')" data-state="inprogress" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#fff8e1" stroke="#ffb74d" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">12</text></svg>
+                <svg class="th" onclick="toothClick(this,'11')" data-state="done" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">11</text></svg>
+                <div style="width:8px;height:38px"></div>
+                <svg class="th" onclick="toothClick(this,'21')" data-state="done" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">21</text></svg>
+                <svg class="th" onclick="toothClick(this,'22')" data-state="inprogress" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#fff8e1" stroke="#ffb74d" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">22</text></svg>
+                <svg class="th" onclick="toothClick(this,'23')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">23</text></svg>
+                <svg class="th" onclick="toothClick(this,'24')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">24</text></svg>
+                <svg class="th" onclick="toothClick(this,'25')" data-state="needs" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#ffebee" stroke="#e57373" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">25</text></svg>
+                <svg class="th" onclick="toothClick(this,'26')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">26</text></svg>
+                <svg class="th" onclick="toothClick(this,'27')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">27</text></svg>
+                <svg class="th" onclick="toothClick(this,'28')" data-state="healthy" width="30" height="38"><rect x="2" y="6" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/><text x="15" y="38" class="tooth-number">28</text></svg>
+              </div>
+              <div style="border-bottom:2px dashed #ccc;margin:6px 10px"></div>
+              <div class="dc-row">
+                <svg class="th" onclick="toothClick(this,'48')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">48</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'47')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">47</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'46')" data-state="done" width="30" height="38"><text x="15" y="10" class="tooth-number">46</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'45')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">45</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'44')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">44</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'43')" data-state="needs" width="30" height="38"><text x="15" y="10" class="tooth-number">43</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#ffebee" stroke="#e57373" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'42')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">42</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'41')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">41</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <div style="width:8px;height:38px"></div>
+                <svg class="th" onclick="toothClick(this,'31')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">31</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'32')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">32</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'33')" data-state="inprogress" width="30" height="38"><text x="15" y="10" class="tooth-number">33</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#fff8e1" stroke="#ffb74d" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'34')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">34</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'35')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">35</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'36')" data-state="done" width="30" height="38"><text x="15" y="10" class="tooth-number">36</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'37')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">37</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+                <svg class="th" onclick="toothClick(this,'38')" data-state="healthy" width="30" height="38"><text x="15" y="10" class="tooth-number">38</text><rect x="2" y="12" width="26" height="26" rx="5" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/></svg>
+              </div>
+              <div style="font-size:11px;color:var(--txl);margin-top:8px">الفك السفلي</div>
+              <div class="dc-leg">
+                <div class="dl"><div class="dd" style="background:#e8f5e9;border:1px solid #81c784"></div>سليم</div>
+                <div class="dl"><div class="dd" style="background:#ffebee;border:1px solid #e57373"></div>يحتاج علاج</div>
+                <div class="dl"><div class="dd" style="background:#fff8e1;border:1px solid #ffb74d"></div>قيد العلاج</div>
+                <div class="dl"><div class="dd" style="background:#e3f2fd;border:1px solid #64b5f6"></div>مكتمل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>بنود الخطة</h3><button class="btn btn-sm btn-p">+ بند</button></div>
+          <div class="tw"><table>
+            <tr><th>الأسنان</th><th>العلاج</th><th>الجلسات</th><th>التقدم</th><th>السعر</th><th>الحالة</th></tr>
+            <tr><td>11، 21</td><td>تقويم ثابت</td><td>2/6</td><td><div class="pg" style="width:70px"><div class="pgb" style="background:var(--wn);width:33%"></div></div></td><td>3,000 ج</td><td><span class="badge b-wn">جارٍ</span></td></tr>
+            <tr><td>16</td><td>حشو عصب + تاج</td><td>2/2</td><td><div class="pg" style="width:70px"><div class="pgb" style="background:var(--ok);width:100%"></div></div></td><td>1,800 ج</td><td><span class="badge b-ok">مكتمل &#10003;</span></td></tr>
+            <tr><td>15، 14</td><td>حشو ضوئي</td><td>0/1</td><td><div class="pg" style="width:70px"><div class="pgb" style="background:#eee;width:0%"></div></div></td><td>700 ج</td><td><span class="badge b-sec">معلق</span></td></tr>
+            <tr><td>46</td><td>حشو أملغم</td><td>1/1</td><td><div class="pg" style="width:70px"><div class="pgb" style="background:var(--ok);width:100%"></div></div></td><td>500 ج</td><td><span class="badge b-ok">مكتمل &#10003;</span></td></tr>
+            <tr style="background:#f8fafc;font-weight:700"><td colspan="4" style="text-align:left">الإجمالي</td><td>6,000 ج</td><td></td></tr>
+          </table></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="ch"><h3>ملخص الخطة</h3></div>
+          <div class="cb">
+            <ul class="il">
+              <li><span class="lbl">المريض</span><span class="val">أحمد محمد سعيد</span></li>
+              <li><span class="lbl">الطبيب</span><span class="val">د. مريم الشافعي</span></li>
+              <li><span class="lbl">الفرع</span><span class="val">المعادي</span></li>
+              <li><span class="lbl">تاريخ البدء</span><span class="val">10/01/2026</span></li>
+              <li><span class="lbl">التشخيص</span><span class="val" style="font-size:12px">سوء إطباق من الدرجة 2 + تسوس متعدد</span></li>
+            </ul>
+            <div style="margin-top:12px;padding:12px;background:#f8fafc;border-radius:8px">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>الإجمالي</span><strong>6,000 ج</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ok);margin-bottom:5px"><span>مدفوع</span><strong>4,800 ج</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--er);padding-top:6px;border-top:1px solid var(--bd)"><span>مستحق</span><strong>1,200 ج</strong></div>
+            </div>
+            <div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>تقدم الإنجاز</span><span>67%</span></div><div class="pg"><div class="pgb" style="background:var(--ok);width:67%"></div></div></div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button class="btn btn-p" style="flex:1;justify-content:center">&#128179; تسجيل دفعة</button>
+              <button class="btn btn-o" style="flex:1;justify-content:center">&#128424; طباعة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 8: COMMUNICATIONS -->
+  <div id="comms" class="screen">
+    <div class="ph"><div><h1>&#128222; المكالمات والتواصل</h1><p>سجل كامل للتواصل مع المرضى والعملاء</p></div>
+      <div class="pa"><button class="btn btn-p">+ تسجيل تواصل</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc bl"><div class="si">&#128222;</div><div class="sn"><h3>142</h3><p>مكالمات اليوم</p></div></div>
+      <div class="sc gr"><div class="si">&#128172;</div><div class="sn"><h3>89</h3><p>واتساب</p></div></div>
+      <div class="sc or"><div class="si">&#9203;</div><div class="sn"><h3>18</h3><p>في انتظار رد</p></div></div>
+      <div class="sc rd"><div class="si">&#128265;</div><div class="sn"><h3>11</h3><p>مكالمات فائتة</p></div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><h3>سجل التواصل اليوم</h3>
+          <div style="display:flex;gap:6px">
+            <span class="badge b-ok">&#9632; وارد</span><span class="badge b-inf">&#9632; صادر</span>
+            <span class="badge b-er">&#9632; فائت</span><span class="badge" style="background:rgba(37,211,102,.15);color:#128C7E">&#9632; واتساب</span>
+          </div>
+        </div>
+        <div class="cb">
+          <div class="ci2"><div class="cic c-in">&#128222;</div><div style="flex:1"><div class="cn2">أحمد محمد سعيد — PT-CAI-2026-0042</div><div class="cd">استفسار عن موعد الجلسة القادمة | 3 دقائق</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">10:32 ص</div><span class="badge b-ok" style="font-size:10px">حجز موعد</span></div></div>
+          <div class="ci2"><div class="cic c-wa">&#128172;</div><div style="flex:1"><div class="cn2">نهال إبراهيم — واتساب</div><div class="cd">تأكيد موعد 9 يونيو | تم الإرسال تلقائياً</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">10:15 ص</div><span class="badge" style="background:rgba(37,211,102,.15);color:#128C7E;font-size:10px">تلقائي</span></div></div>
+          <div class="ci2"><div class="cic c-ms">&#128265;</div><div style="flex:1"><div class="cn2">رقم جديد: 01055554444</div><div class="cd">مكالمة فائتة — لا يوجد في قاعدة البيانات</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">09:58 ص</div><button class="btn btn-sm btn-p">&#127919; Lead</button></div></div>
+          <div class="ci2"><div class="cic c-out">&#128222;</div><div style="flex:1"><div class="cn2">خالد عمر — Lead</div><div class="cd">متابعة Recall — لم يرد | سيُعاد الاتصال غداً</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">09:40 ص</div><span class="badge b-wn" style="font-size:10px">لم يرد</span></div></div>
+          <div class="ci2"><div class="cic c-wa">&#128172;</div><div style="flex:1"><div class="cn2">منى حسين — تذكير غداً</div><div class="cd">&#128197; موعد غداً 10:30 ص — أُرسل تلقائياً</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">09:00 ص</div><span class="badge" style="background:rgba(37,211,102,.15);color:#128C7E;font-size:10px">مُرسل</span></div></div>
+          <div class="ci2"><div class="cic c-in">&#128222;</div><div style="flex:1"><div class="cn2">عمر فاروق — Lead جديد</div><div class="cd">استفسار تقويم أسنان — إنستجرام | 8 دقائق</div></div><div style="text-align:left"><div style="font-size:11px;color:var(--txl)">08:45 ص</div><span class="badge b-inf" style="font-size:10px">اهتمام</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>قوالب رسائل واتساب</h3><button class="btn btn-sm btn-p">+ قالب</button></div>
+          <div class="cb">
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>تأكيد الموعد</strong><span class="badge b-ok">نشط</span></div>
+              <div style="font-size:12px;color:var(--txl);background:#f8fafc;padding:8px;border-radius:6px;line-height:1.7">أهلاً {PatientName} &#128512;<br>نذكّرك بموعدك {Date} الساعة {Time}<br>مع {DoctorName} — {BranchName}<br>للتأكيد أرسل "نعم"</div>
+              <div style="margin-top:8px;display:flex;gap:6px"><button class="btn btn-sm btn-o">&#9998; تعديل</button><button class="btn btn-sm btn-p">&#9658; تجريب</button></div>
+            </div>
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>متابعة بعد الزيارة</strong><span class="badge b-ok">نشط</span></div>
+              <div style="font-size:12px;color:var(--txl);background:#f8fafc;padding:8px;border-radius:6px;line-height:1.7">نشكرك {PatientName} على ثقتك &#10084;<br>نتمنى لك الشفاء<br>قيّم زيارتك: {FeedbackLink}</div>
+            </div>
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>حملة Recall</strong><span class="badge b-wn">6 أشهر</span></div>
+              <div style="font-size:12px;color:var(--txl);background:#f8fafc;padding:8px;border-radius:6px;line-height:1.7">مشتاقين ليك {PatientName} &#128512;<br>مرت 6 شهور على آخر زيارة<br>احجز موعدك: {BookingLink}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>أداء اليوم — موظفو CRM</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>نورا أحمد</span><span>42 مكالمة | 12 حجز</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:84%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>ياسمين علي</span><span>38 مكالمة | 10 حجز</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:76%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>أحمد سعد</span><span>30 مكالمة | 8 حجز</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:60%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>هند محمود</span><span>32 مكالمة | 8 حجز</span></div><div class="hb-tr"><div class="hb-fl" style="background:#9b59b6;width:64%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 9: TASKS -->
+  <div id="tasks" class="screen">
+    <div class="ph"><div><h1>&#10003; مهام المتابعة</h1><p>24 مهمة — 5 متأخرة</p></div>
+      <div class="pa"><button class="btn btn-p">+ مهمة جديدة</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc rd"><div class="si">&#128680;</div><div class="sn"><h3>5</h3><p>متأخرة</p></div></div>
+      <div class="sc or"><div class="si">&#9201;</div><div class="sn"><h3>12</h3><p>مستحقة اليوم</p></div></div>
+      <div class="sc bl"><div class="si">&#128203;</div><div class="sn"><h3>7</h3><p>غداً</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>18</h3><p>منجزة اليوم</p></div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><h3>&#128680; متأخرة — يجب المعالجة الآن</h3></div>
+        <div class="cb">
+          <div class="ti ov"><div class="tc"></div><div style="flex:1"><div class="tt">متابعة Lead — خالد عمر</div><div class="tm">&#128222; اتصال | استفسار زراعة | كان مستحقاً 06/06</div></div><span class="badge b-er">متأخر 2 يوم</span></div>
+          <div class="ti ov"><div class="tc"></div><div style="flex:1"><div class="tt">Recall — علي حسن</div><div class="tm">&#128172; واتساب | لم يزر منذ 7 شهور | كان مستحقاً 05/06</div></div><span class="badge b-er">متأخر 3 أيام</span></div>
+          <div class="ti ov"><div class="tc"></div><div style="flex:1"><div class="tt">تحصيل دفعة — محمود خالد</div><div class="tm">&#128176; 8,500 ج مستحقة | كان مستحقاً 04/06</div></div><span class="badge b-er">متأخر 4 أيام</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>&#9201; مهام اليوم</h3><button class="btn btn-sm btn-o">عرض الكل</button></div>
+        <div class="cb">
+          <div class="ti"><div class="tc dn"></div><div style="flex:1"><div class="tt" style="text-decoration:line-through;color:var(--txl)">تأكيد مواعيد الغد تلقائياً</div><div class="tm">&#10003; أُرسل</div></div><span class="badge b-ok">منجز</span></div>
+          <div class="ti"><div class="tc"></div><div style="flex:1"><div class="tt">متابعة شكوى — نهال إبراهيم</div><div class="tm">&#9888; انتظار رد المريضة على الحل المقترح</div></div><span class="badge b-wn">عالي</span></div>
+          <div class="ti"><div class="tc"></div><div style="flex:1"><div class="tt">متابعة Lead — منى حسين</div><div class="tm">&#127919; قريبة من الحجز — تحتاج عرض سعر مكتوب</div></div><span class="badge b-inf">متوسط</span></div>
+          <div class="ti"><div class="tc"></div><div style="flex:1"><div class="tt">إرسال حملة Recall — 15 مريض</div><div class="tm">&#128172; واتساب | مجدول 3:00 م</div></div><span class="badge b-pr">مجدول</span></div>
+          <div class="ti"><div class="tc"></div><div style="flex:1"><div class="tt">تقرير أداء أسبوعي للإدارة</div><div class="tm">&#128202; يستحق بنهاية اليوم</div></div><span class="badge b-sec">منخفض</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 10: COMPLAINTS -->
+  <div id="complaints" class="screen">
+    <div class="ph"><div><h1>&#9888; الشكاوى</h1><p>3 مفتوحة — يجب الحل خلال 24 ساعة</p></div>
+      <div class="pa"><button class="btn btn-p">+ شكوى جديدة</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc rd"><div class="si">&#128308;</div><div class="sn"><h3>3</h3><p>مفتوحة</p></div></div>
+      <div class="sc or"><div class="si">&#9201;</div><div class="sn"><h3>2</h3><p>قيد المعالجة</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>41</h3><p>مغلقة هذا الشهر</p></div></div>
+      <div class="sc bl"><div class="si">&#9203;</div><div class="sn"><h3>14 ساعة</h3><p>متوسط وقت الحل</p></div></div>
+    </div>
+    <div class="g31">
+      <div class="card">
+        <div class="ch"><h3>قائمة الشكاوى</h3>
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الحالات</option><option>مفتوحة</option><option>قيد المعالجة</option><option>مغلقة</option></select>
+        </div>
+        <div class="cb">
+          <div class="cmp hi">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <div><div style="font-weight:700">&#128680; طويل الانتظار — نهال إبراهيم</div><div style="font-size:12px;color:var(--txl)">CMP-2026-003 | مدينة نصر | منذ 3 ساعات</div></div>
+              <span class="badge b-er">عالي</span>
+            </div>
+            <div style="font-size:13px;margin-bottom:10px">"انتظرت أكثر من ساعة ونصف بدون أي تبرير من الاستقبال"</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge b-er">&#128308; مفتوحة</span>
+              <div style="display:flex;gap:6px"><button class="btn btn-sm btn-o">&#9998; رد</button><button class="btn btn-sm btn-d">إغلاق</button></div>
+            </div>
+          </div>
+          <div class="cmp me">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <div><div style="font-weight:700">جودة الخدمة — محمد سالم</div><div style="font-size:12px;color:var(--txl)">CMP-2026-002 | الزمالك | منذ يوم</div></div>
+              <span class="badge b-wn">متوسط</span>
+            </div>
+            <div style="font-size:13px;margin-bottom:10px">"الطبيب لم يشرح خطة العلاج بشكل كافٍ"</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge b-wn">قيد المعالجة</span>
+              <button class="btn btn-sm btn-o">متابعة</button>
+            </div>
+          </div>
+          <div class="cmp lo">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <div><div style="font-weight:700">خلاف السعر — رانيا محمود</div><div style="font-size:12px;color:var(--txl)">CMP-2026-001 | المعادي | منذ يومين</div></div>
+              <span class="badge b-inf">منخفض</span>
+            </div>
+            <div style="font-size:13px;margin-bottom:10px">"السعر المدفوع يختلف عن عرض السعر الأولي"</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge b-wn">قيد المعالجة</span>
+              <button class="btn btn-sm btn-s">&#10003; إغلاق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>أنواع الشكاوى</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>طويل الانتظار</span><span>14</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--er);width:34%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>جودة الخدمة</span><span>11</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:27%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>خلاف السعر</span><span>8</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:20%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>النظافة</span><span>5</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:12%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>أخرى</span><span>3</span></div><div class="hb-tr"><div class="hb-fl" style="background:#9b59b6;width:7%"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>مؤشرات الجودة</h3></div>
+          <div class="cb"><ul class="il">
+            <li><span class="lbl">متوسط وقت الحل</span><span class="val">14 ساعة</span></li>
+            <li><span class="lbl">حل في 24 ساعة</span><span class="val" style="color:var(--ok)">78%</span></li>
+            <li><span class="lbl">رضا بعد الإغلاق</span><span class="val" style="color:var(--ok)">4.1 / 5 &#9733;</span></li>
+            <li><span class="lbl">معدل الشكاوى / 100 موعد</span><span class="val">2.4</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 11: FEEDBACK -->
+  <div id="feedback" class="screen">
+    <div class="ph"><div><h1>&#11088; التقييمات</h1><p>قياس رضا المرضى وجودة الخدمة</p></div>
+      <div class="pa"><button class="btn btn-p">&#128172; إرسال رابط تقييم</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc gr"><div class="si">&#11088;</div><div class="sn"><h3>4.3</h3><p>متوسط عام</p><div style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div></div>
+      <div class="sc bl"><div class="si">&#128203;</div><div class="sn"><h3>847</h3><p>تقييم هذا الشهر</p></div></div>
+      <div class="sc rd"><div class="si">&#128308;</div><div class="sn"><h3>23</h3><p>تقييم 1-2 نجمة</p></div></div>
+      <div class="sc or"><div class="si">&#128516;</div><div class="sn"><h3>89%</h3><p>راضون (4-5 نجوم)</p></div></div>
+    </div>
+    <div class="g31">
+      <div class="card">
+        <div class="ch"><h3>آخر التقييمات</h3></div>
+        <div class="cb">
+          <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);align-items:flex-start">
+            <div class="avl" style="background:var(--ok)">أح</div>
+            <div style="flex:1"><div style="font-weight:600">أحمد محمد سعيد</div><div style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div style="font-size:12px;margin-top:3px">"الدكتورة مريم ممتازة، الخدمة رائعة جداً"</div></div>
+            <div style="text-align:left;font-size:11px;color:var(--txl)">08/06<br>د.مريم</div>
+          </div>
+          <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);align-items:flex-start;background:rgba(231,76,60,.03)">
+            <div class="avl" style="background:var(--er)">نه</div>
+            <div style="flex:1"><div style="font-weight:600">نهال إبراهيم &#128680;</div><div style="color:#e74c3c">&#9733;&#9734;&#9734;&#9734;&#9734;</div><div style="font-size:12px;margin-top:3px;color:var(--er)">"انتظرت ساعة ونصف قبل الدخول"</div><div style="margin-top:6px"><button class="btn btn-sm btn-d">&#128222; متابعة عاجلة</button></div></div>
+            <div style="text-align:left;font-size:11px;color:var(--txl)">07/06<br>د.كريم<br><span class="badge b-er" style="font-size:10px">بدون رد</span></div>
+          </div>
+          <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);align-items:flex-start">
+            <div class="avl" style="background:#9b59b6">مح</div>
+            <div style="flex:1"><div style="font-weight:600">محمود خالد</div><div style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9734;</div><div style="font-size:12px;margin-top:3px">"جيد بشكل عام لكن الانتظار طويل"</div></div>
+            <div style="text-align:left;font-size:11px;color:var(--txl)">06/06<br><span class="badge b-ok" style="font-size:10px">تم الرد</span></div>
+          </div>
+          <div style="display:flex;gap:12px;padding:12px 0;align-items:flex-start">
+            <div class="avl" style="background:var(--ok)">فا</div>
+            <div style="flex:1"><div style="font-weight:600">فاطمة أحمد</div><div style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div style="font-size:12px;margin-top:3px">"أفضل مركز أسنان زرته في حياتي!"</div></div>
+            <div style="text-align:left;font-size:11px;color:var(--txl)">05/06</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>تقييم الفروع</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>المعادي</span><span style="color:var(--ok)">4.5 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:90%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>الزمالك</span><span style="color:var(--ok)">4.3 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:86%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>مدينة نصر</span><span style="color:var(--wn)">4.0 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:80%"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>تقييم الأطباء</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>د. مريم الشافعي</span><span style="color:var(--ok)">4.7 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:94%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>د. سلمى رضا</span><span style="color:var(--ok)">4.5 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:90%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>د. كريم منصور</span><span style="color:var(--wn)">4.1 &#9733;</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:82%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 12: REPORTS -->
+  <div id="reports" class="screen">
+    <div class="ph"><div><h1>&#128202; التقارير</h1><p>تحليلات شاملة لجميع الفروع</p></div>
+      <div class="pa"><button class="btn btn-o">&#128228; PDF</button><button class="btn btn-o">&#128200; Excel</button></div>
+    </div>
+    <div class="tabs rep-tabs">
+      <div class="tab active" id="r-t1" onclick="switchTab('r-t1','r-p1','rep-tabs')">&#128197; المواعيد</div>
+      <div class="tab" id="r-t2" onclick="switchTab('r-t2','r-p2','rep-tabs')">&#127919; Leads والتحويل</div>
+      <div class="tab" id="r-t3" onclick="switchTab('r-t3','r-p3','rep-tabs')">&#128100; أداء الموظفين</div>
+      <div class="tab" id="r-t4" onclick="switchTab('r-t4','r-p4','rep-tabs')">&#128176; الإيرادات</div>
+    </div>
+    <div class="tp active" id="r-p1">
+      <div class="fb"><input type="date" value="2026-06-01" style="padding:7px;border:1px solid var(--bd);border-radius:6px"><input type="date" value="2026-06-08" style="padding:7px;border:1px solid var(--bd);border-radius:6px"><select style="padding:7px;border:1px solid var(--bd);border-radius:6px"><option>كل الفروع</option></select><button class="btn btn-p">&#128269; تطبيق</button></div>
+      <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+        <div class="sc bl"><div class="si">&#128197;</div><div class="sn"><h3>352</h3><p>إجمالي</p></div></div>
+        <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>294</h3><p>مكتملة (83%)</p></div></div>
+        <div class="sc rd"><div class="si">&#10007;</div><div class="sn"><h3>31</h3><p>إلغاء (9%)</p></div></div>
+        <div class="sc or"><div class="si">&#128268;</div><div class="sn"><h3>27</h3><p>غياب (8%)</p></div></div>
+        <div class="sc pu"><div class="si">&#128260;</div><div class="sn"><h3>14</h3><p>إعادة جدولة</p></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>المواعيد اليومية</h3></div>
+          <div class="cb"><div class="bc">
+            <div class="bi"><div class="bv">38</div><div class="bf" style="background:var(--inf);height:63%"></div><div class="bl2">أحد</div></div>
+            <div class="bi"><div class="bv">52</div><div class="bf" style="background:var(--inf);height:87%"></div><div class="bl2">اثن</div></div>
+            <div class="bi"><div class="bv">45</div><div class="bf" style="background:var(--inf);height:75%"></div><div class="bl2">ثلا</div></div>
+            <div class="bi"><div class="bv">60</div><div class="bf" style="background:var(--ac2);height:100%"></div><div class="bl2">أرب</div></div>
+            <div class="bi"><div class="bv">47</div><div class="bf" style="background:var(--inf);height:78%"></div><div class="bl2">خمي</div></div>
+            <div class="bi"><div class="bv">30</div><div class="bf" style="background:rgba(52,152,219,.4);height:50%"></div><div class="bl2">جمع</div></div>
+          </div></div>
+        </div>
+        <div class="card"><div class="ch"><h3>No-Show حسب الطبيب</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>د. مريم الشافعي</span><span style="color:var(--ok)">4% ممتاز</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:4%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>د. سلمى رضا</span><span style="color:var(--ok)">6%</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:6%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>د. كريم منصور</span><span style="color:var(--wn)">14% يحتاج مراجعة</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:14%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tp" id="r-p2">
+      <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+        <div class="sc bl"><div class="si">&#127919;</div><div class="sn"><h3>156</h3><p>Leads هذا الشهر</p></div></div>
+        <div class="sc gr"><div class="si">&#128100;</div><div class="sn"><h3>68</h3><p>تحويل (44%)</p></div></div>
+        <div class="sc or"><div class="si">&#9203;</div><div class="sn"><h3>2.4 يوم</h3><p>متوسط وقت التحويل</p></div></div>
+        <div class="sc rd"><div class="si">&#128176;</div><div class="sn"><h3>450 ج</h3><p>تكلفة اكتساب عميل</p></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>أداء المصادر الإعلانية</h3></div>
+          <div class="tw"><table>
+            <tr><th>المصدر</th><th>Leads</th><th>تحويل</th><th>نسبة</th><th>تكلفة/عميل</th></tr>
+            <tr><td>فيسبوك</td><td>62</td><td>31</td><td style="color:var(--ok);font-weight:600">50%</td><td>380 ج</td></tr>
+            <tr><td>إنستجرام</td><td>38</td><td>18</td><td style="color:var(--ok)">47%</td><td>420 ج</td></tr>
+            <tr><td>جوجل</td><td>31</td><td>12</td><td style="color:var(--wn)">39%</td><td>610 ج</td></tr>
+            <tr><td>إحالة</td><td>25</td><td>7</td><td style="color:var(--er)">28%</td><td>0 ج</td></tr>
+          </table></div>
+        </div>
+        <div class="card"><div class="ch"><h3>أداء موظفي CRM</h3></div>
+          <div class="tw"><table>
+            <tr><th>الموظف</th><th>Leads</th><th>تحويل</th><th>نسبة</th></tr>
+            <tr><td>نورا أحمد</td><td>42</td><td>22</td><td style="color:var(--ok);font-weight:600">52%</td></tr>
+            <tr><td>ياسمين علي</td><td>38</td><td>18</td><td style="color:var(--ok)">47%</td></tr>
+            <tr><td>أحمد سعد</td><td>35</td><td>14</td><td style="color:var(--wn)">40%</td></tr>
+            <tr><td>هند محمود</td><td>41</td><td>14</td><td style="color:var(--er)">34%</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+    <div class="tp" id="r-p3">
+      <div class="tw"><table>
+        <tr><th>الموظف</th><th>مكالمات واردة</th><th>مكالمات صادرة</th><th>الحجوزات</th><th>Leads محولة</th><th>متوسط المكالمة</th><th>التقييم</th></tr>
+        <tr><td><strong>نورا أحمد</strong></td><td>58</td><td>84</td><td style="color:var(--ok);font-weight:600">22</td><td>22</td><td>4:32 د</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+        <tr><td><strong>ياسمين علي</strong></td><td>52</td><td>76</td><td style="color:var(--ok)">18</td><td>18</td><td>5:10 د</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9734;</td></tr>
+        <tr><td><strong>أحمد سعد</strong></td><td>44</td><td>60</td><td>14</td><td>14</td><td>6:20 د</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
+        <tr><td><strong>هند محمود</strong></td><td>48</td><td>71</td><td>14</td><td>14</td><td>5:45 د</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
+      </table></div>
+    </div>
+    <div class="tp" id="r-p4">
+      <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+        <div class="sc gr"><div class="si">&#128176;</div><div class="sn"><h3>284,600</h3><p>الشهر الحالي (ج)</p><div class="sc-up">&#8593; 18%</div></div></div>
+        <div class="sc bl"><div class="si">&#128176;</div><div class="sn"><h3>241,200</h3><p>الشهر السابق (ج)</p></div></div>
+        <div class="sc or"><div class="si">&#128203;</div><div class="sn"><h3>96,400</h3><p>إيرادات مستحقة</p></div></div>
+        <div class="sc pu"><div class="si">&#128101;</div><div class="sn"><h3>342 ج</h3><p>متوسط قيمة الزيارة</p></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>إيرادات حسب الفرع</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>فرع المعادي</span><span style="font-weight:700">128,000 ج</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:78%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>فرع مدينة نصر</span><span style="font-weight:700">96,400 ج</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:59%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>فرع الزمالك</span><span style="font-weight:700">60,200 ج</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:37%"></div></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><h3>إيرادات حسب الخدمة</h3></div>
+          <div class="cb">
+            <div class="hb-it"><div class="hb-lb"><span>تقويم أسنان</span><span>98,400 ج (35%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:35%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>زراعة أسنان</span><span>85,200 ج (30%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:#9b59b6;width:30%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>حشو وعصب</span><span>56,800 ج (20%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:20%"></div></div></div>
+            <div class="hb-it"><div class="hb-lb"><span>تجميل وتبييض</span><span>44,200 ج (15%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:15%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 13: SETTINGS -->
+  <div id="settings" class="screen">
+    <div class="ph"><div><h1>&#9881; الإعدادات</h1></div></div>
+    <div class="tabs set-tabs">
+      <div class="tab active" id="s-t1" onclick="switchTab('s-t1','s-p1','set-tabs')">&#127968; الفروع</div>
+      <div class="tab" id="s-t2" onclick="switchTab('s-t2','s-p2','set-tabs')">الأطباء</div>
+      <div class="tab" id="s-t3" onclick="switchTab('s-t3','s-p3','set-tabs')">الخدمات</div>
+      <div class="tab" id="s-t4" onclick="switchTab('s-t4','s-p4','set-tabs')">المستخدمون</div>
+      <div class="tab" id="s-t5" onclick="switchTab('s-t5','s-p5','set-tabs')">النظام</div>
+    </div>
+    <div class="tp active" id="s-p1">
+      <div class="card"><div class="ch"><h3>الفروع (3)</h3><button class="btn btn-p">+ فرع جديد</button></div>
+        <div class="tw"><table>
+          <tr><th>الكود</th><th>اسم الفرع</th><th>الهاتف</th><th>العنوان</th><th>المدير</th><th>المرضى</th><th>الحالة</th></tr>
+          <tr><td><code>CAI</code></td><td><strong>فرع المعادي</strong></td><td>02-25001234</td><td>شارع النصر، المعادي</td><td>محمد علي</td><td>624</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><code>NSR</code></td><td><strong>فرع مدينة نصر</strong></td><td>02-26007890</td><td>شارع عباس العقاد</td><td>سارة حسن</td><td>748</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><code>ZML</code></td><td><strong>فرع الزمالك</strong></td><td>02-27352468</td><td>شارع 26 يوليو</td><td>أحمد رضا</td><td>470</td><td><span class="badge b-ok">نشط</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="tp" id="s-p2">
+      <div class="card"><div class="ch"><h3>الأطباء</h3><button class="btn btn-p">+ طبيب</button></div>
+        <div class="tw"><table>
+          <tr><th>الاسم</th><th>التخصص</th><th>الفرع</th><th>مرضاه</th><th>تقييمه</th><th>الحالة</th></tr>
+          <tr><td><strong>د. مريم الشافعي</strong></td><td><span class="badge b-wn">تقويم</span></td><td>المعادي</td><td>312</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9733; 4.7</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><strong>د. كريم منصور</strong></td><td><span class="badge b-inf">حشو وعصب</span></td><td>مدينة نصر</td><td>289</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9734; 4.1</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><strong>د. سلمى رضا</strong></td><td><span class="badge b-pu">زراعة</span></td><td>الزمالك</td><td>241</td><td style="color:#f39c12">&#9733;&#9733;&#9733;&#9733;&#9734; 4.5</td><td><span class="badge b-ok">نشط</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="tp" id="s-p3">
+      <div class="card"><div class="ch"><h3>الخدمات</h3><button class="btn btn-p">+ خدمة</button></div>
+        <div class="tw"><table>
+          <tr><th>الخدمة</th><th>الفئة</th><th>السعر الافتراضي</th><th>مدة الجلسة</th><th>الحالة</th></tr>
+          <tr><td>تقويم ثابت كامل</td><td><span class="badge b-wn">تقويم</span></td><td>6,000 ج</td><td>60 دقيقة</td><td><span class="badge b-ok">نشطة</span></td></tr>
+          <tr><td>زراعة سن واحد</td><td><span class="badge b-pu">زراعة</span></td><td>8,000 ج</td><td>90 دقيقة</td><td><span class="badge b-ok">نشطة</span></td></tr>
+          <tr><td>حشو ضوئي</td><td><span class="badge b-inf">حشو</span></td><td>350 ج</td><td>30 دقيقة</td><td><span class="badge b-ok">نشطة</span></td></tr>
+          <tr><td>تبييض ليزر</td><td><span class="badge b-ok">تجميل</span></td><td>2,500 ج</td><td>60 دقيقة</td><td><span class="badge b-ok">نشطة</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="tp" id="s-p4">
+      <div class="card"><div class="ch"><h3>المستخدمون</h3><button class="btn btn-p">+ مستخدم</button></div>
+        <div class="tw"><table>
+          <tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>الفرع</th><th>آخر دخول</th><th>الحالة</th></tr>
+          <tr><td><strong>محمد علي</strong></td><td>m.ali</td><td><span class="badge b-er">مدير النظام</span></td><td>كل الفروع</td><td>08/06 10:30</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><strong>سارة حسن</strong></td><td>s.hassan</td><td><span class="badge b-wn">مدير فرع</span></td><td>مدينة نصر</td><td>08/06 09:15</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><strong>نورا أحمد</strong></td><td>n.ahmed</td><td><span class="badge b-inf">خدمة عملاء</span></td><td>المعادي</td><td>08/06 08:00</td><td><span class="badge b-ok">نشط</span></td></tr>
+          <tr><td><strong>ياسمين علي</strong></td><td>y.ali</td><td><span class="badge b-inf">خدمة عملاء</span></td><td>مدينة نصر</td><td>08/06 08:30</td><td><span class="badge b-ok">نشط</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="tp" id="s-p5">
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>إعدادات التذكيرات</h3></div>
+          <div class="cb">
+            <div class="set-item"><div class="set-info"><h4>تذكير 24 ساعة قبل الموعد</h4><p>واتساب تلقائي</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>تذكير ساعتين قبل الموعد</h4><p>SMS تلقائي</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>متابعة بعد الزيارة</h4><p>بعد 4 ساعات</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>طلب تقييم</h4><p>بعد 24 ساعة من الزيارة</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>حملة Recall التلقائية</h4><p>كل 6 أشهر للمرضى الغائبين</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><h3>إعدادات عامة</h3></div>
+          <div class="cb">
+            <div class="set-item"><div class="set-info"><h4>ضريبة القيمة المضافة</h4></div><label class="toggle"><input type="checkbox"><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>Audit Log — تسجيل كل العمليات</h4></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>تأكيد قبل الحذف</h4></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="fg" style="margin-top:14px"><label>مهلة جلسة الدخول (دقيقة)</label><input type="number" value="60" style="padding:8px;border:1px solid var(--bd);border-radius:6px"></div>
+            <div class="fg" style="margin-top:10px"><label>حد تقييم التنبيه (نجوم)</label><input type="number" value="3" style="padding:8px;border:1px solid var(--bd);border-radius:6px"></div>
+            <div style="margin-top:14px"><button class="btn btn-s" style="width:100%;justify-content:center">&#10003; حفظ الإعدادات</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 14: WAITING LIST ═══ -->
+  <div id="waiting" class="screen">
+    <div class="ph"><div><h1>&#9203; قائمة الانتظار</h1><p>مرضى ينتظرون أقرب موعد متاح عند الإلغاء</p></div>
+      <div class="pa"><button class="btn btn-o">&#128228; تصدير</button><button class="btn btn-p">+ إضافة للقائمة</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc or"><div class="si">&#9203;</div><div class="sn"><h3>28</h3><p>في قائمة الانتظار</p></div></div>
+      <div class="sc bl"><div class="si">&#128197;</div><div class="sn"><h3>7</h3><p>مواعيد متاحة اليوم</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>12</h3><p>تم حجزهم هذا الأسبوع</p></div></div>
+      <div class="sc rd"><div class="si">&#128268;</div><div class="sn"><h3>3</h3><p>انتهت مدة انتظارهم</p></div></div>
+    </div>
+    <div class="g31">
+      <div class="card">
+        <div class="ch"><h3>قائمة الانتظار الحالية</h3>
+          <div style="display:flex;gap:6px">
+            <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الفروع</option><option>المعادي</option><option>مدينة نصر</option></select>
+            <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الأطباء</option></select>
+          </div>
+        </div>
+        <div class="tw"><table>
+          <tr><th>#</th><th>المريض</th><th>الطبيب المفضل</th><th>الفرع</th><th>تاريخ الطلب</th><th>أيام انتظار</th><th>الأولوية</th><th></th></tr>
+          <tr>
+            <td style="color:var(--txl)">1</td>
+            <td><strong>سارة محمود</strong><div style="font-size:11px;color:var(--txl)">01012300001 | تقويم</div></td>
+            <td>د. مريم الشافعي</td><td>المعادي</td><td>01/06/2026</td>
+            <td style="color:var(--er);font-weight:700">7 أيام</td>
+            <td><span class="badge b-er">عالية</span></td>
+            <td><button class="btn btn-sm btn-p" onclick="showCTI('سارة محمود','01012300001','انتظار موعد تقويم')">&#128222; اتصال + حجز</button></td>
+          </tr>
+          <tr>
+            <td style="color:var(--txl)">2</td>
+            <td><strong>عمر حسين</strong><div style="font-size:11px;color:var(--txl)">01098700001 | زراعة</div></td>
+            <td>د. سلمى رضا</td><td>الزمالك</td><td>03/06/2026</td>
+            <td style="color:var(--wn);font-weight:700">5 أيام</td>
+            <td><span class="badge b-wn">متوسطة</span></td>
+            <td><button class="btn btn-sm btn-p" onclick="showCTI('عمر حسين','01098700001','انتظار موعد زراعة')">&#128222; اتصال + حجز</button></td>
+          </tr>
+          <tr>
+            <td style="color:var(--txl)">3</td>
+            <td><strong>لمياء عبد العزيز</strong><div style="font-size:11px;color:var(--txl)">01155500001 | حشو</div></td>
+            <td>د. كريم منصور</td><td>مدينة نصر</td><td>05/06/2026</td>
+            <td style="color:var(--ok)">3 أيام</td>
+            <td><span class="badge b-inf">منخفضة</span></td>
+            <td><button class="btn btn-sm btn-p" onclick="showCTI('لمياء عبد العزيز','01155500001','انتظار موعد حشو')">&#128222; اتصال + حجز</button></td>
+          </tr>
+          <tr>
+            <td style="color:var(--txl)">4</td>
+            <td><strong>ياسر نبيل</strong><div style="font-size:11px;color:var(--txl)">01233300001 | تنظيف</div></td>
+            <td>أي طبيب</td><td>أي فرع</td><td>06/06/2026</td>
+            <td style="color:var(--ok)">2 أيام</td>
+            <td><span class="badge b-inf">منخفضة</span></td>
+            <td><button class="btn btn-sm btn-p" onclick="showCTI('ياسر نبيل','01233300001','انتظار موعد تنظيف')">&#128222; اتصال + حجز</button></td>
+          </tr>
+        </table></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>&#128197; مواعيد متاحة الآن</h3></div>
+          <div class="cb">
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px;border-right:4px solid var(--ok)">
+              <div style="font-weight:600;font-size:13px">اليوم 11:00 ص — موعد محرر</div>
+              <div style="font-size:12px;color:var(--txl);margin-top:3px">د. مريم الشافعي | فرع المعادي | 30 دقيقة</div>
+              <button class="btn btn-sm btn-s" style="margin-top:8px">&#9889; تعيين لأول في القائمة</button>
+            </div>
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px;border-right:4px solid var(--ok)">
+              <div style="font-weight:600;font-size:13px">اليوم 2:00 م — إلغاء مريض</div>
+              <div style="font-size:12px;color:var(--txl);margin-top:3px">د. كريم منصور | مدينة نصر | 45 دقيقة</div>
+              <button class="btn btn-sm btn-s" style="margin-top:8px">&#9889; تعيين تلقائي</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>إعدادات قائمة الانتظار</h3></div>
+          <div class="cb">
+            <div class="set-item"><div class="set-info"><h4>تنبيه تلقائي عند توفر موعد</h4><p>إرسال واتساب للأول في القائمة</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+            <div class="set-item"><div class="set-info"><h4>مدة الانتظار القصوى</h4></div>
+              <select style="padding:5px 10px;border:1px solid var(--bd);border-radius:6px;font-size:12px;direction:rtl"><option>7 أيام</option><option>14 يوم</option><option>30 يوم</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 15: RECALL CAMPAIGNS ═══ -->
+  <div id="recall" class="screen">
+    <div class="ph"><div><h1>&#128172; حملات Recall</h1><p>استعادة المرضى الغائبين وزيادة الولاء</p></div>
+      <div class="pa"><button class="btn btn-o">&#128202; إحصائيات</button><button class="btn btn-p">+ حملة جديدة</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc or"><div class="si">&#128100;</div><div class="sn"><h3>287</h3><p>مريض مؤهل للـ Recall</p><div style="font-size:11px;color:var(--txl)">لم يزر +6 شهور</div></div></div>
+      <div class="sc bl"><div class="si">&#128172;</div><div class="sn"><h3>142</h3><p>رسالة أُرسلت هذا الشهر</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>31</h3><p>استجاب وحجز</p><div style="font-size:11px;color:var(--ok)">نسبة 22%</div></div></div>
+      <div class="sc pu"><div class="si">&#128176;</div><div class="sn"><h3>24,800 ج</h3><p>إيراد من حملات Recall</p></div></div>
+    </div>
+
+    <!-- Campaign Creator -->
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><h3>&#9998; إنشاء حملة جديدة</h3></div>
+        <div class="cb">
+          <div class="fr">
+            <div class="fg"><label>اسم الحملة</label><input value="حملة يونيو 2026 — مرضى التقويم" style="padding:8px;border:1px solid var(--bd);border-radius:6px"></div>
+            <div class="fg"><label>قناة الإرسال</label>
+              <select style="padding:8px;border:1px solid var(--bd);border-radius:6px;direction:rtl">
+                <option>&#128172; واتساب</option><option>SMS</option><option>&#128139; واتساب + SMS</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>استهداف المرضى</label>
+              <select style="padding:8px;border:1px solid var(--bd);border-radius:6px;direction:rtl">
+                <option>غائبون +6 شهور</option><option>خطة علاج متوقفة</option><option>مرضى تقويم فقط</option><option>مرضى زراعة فقط</option>
+              </select>
+            </div>
+            <div class="fg"><label>الفرع</label>
+              <select style="padding:8px;border:1px solid var(--bd);border-radius:6px;direction:rtl">
+                <option>كل الفروع</option><option>المعادي</option><option>مدينة نصر</option><option>الزمالك</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg" style="margin-bottom:14px"><label>قالب الرسالة</label>
+            <select style="padding:8px;border:1px solid var(--bd);border-radius:6px;direction:rtl">
+              <option>قالب Recall الافتراضي</option><option>عرض خاص — خصم 10%</option><option>تذكير متابعة تقويم</option>
+            </select>
+          </div>
+          <div style="background:#f8fafc;border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.8;color:var(--txl)">
+            <strong style="color:var(--tx)">معاينة الرسالة:</strong><br>
+            أهلاً {PatientName} &#128512;<br>
+            مشتاقين ليك في مركز SmileCare &#10084;<br>
+            مرت فترة على آخر زيارة — سنتا تمام؟<br>
+            احجز موعدك بسهولة: {BookingLink}<br>
+            أو اتصل بنا: 19XXX
+          </div>
+          <div class="fr">
+            <div class="fg"><label>موعد الإرسال</label><input type="datetime-local" value="2026-06-10T09:00" style="padding:8px;border:1px solid var(--bd);border-radius:6px"></div>
+            <div class="fg"><label>الحد الأقصى للإرسال</label><input type="number" value="50" style="padding:8px;border:1px solid var(--bd);border-radius:6px"></div>
+          </div>
+          <div style="background:rgba(0,119,182,.08);border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px">
+            <strong>&#128269; المرضى المؤهلون: 48 مريض</strong> يطابقون شروط الاستهداف
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-o" style="flex:1;justify-content:center">&#128269; معاينة القائمة</button>
+            <button class="btn btn-p" style="flex:1;justify-content:center" onclick="showToast('success','تم جدولة الحملة','سيتم إرسال 48 رسالة في 10 يونيو 9:00 ص')">&#128172; جدولة الإرسال</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ch"><h3>&#128202; آخر الحملات</h3></div>
+          <div class="cb">
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>حملة مايو — كل الفروع</strong><span class="badge b-ok">منتهية</span></div>
+              <div style="font-size:12px;color:var(--txl);margin-bottom:8px">01/05/2026 | واتساب | 120 مريض</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center">
+                <div style="background:#f8fafc;border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700">120</div><div style="font-size:10px;color:var(--txl)">أُرسلت</div></div>
+                <div style="background:rgba(46,204,113,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--ok)">108</div><div style="font-size:10px;color:var(--txl)">وصلت</div></div>
+                <div style="background:rgba(52,152,219,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--inf)">34</div><div style="font-size:10px;color:var(--txl)">استجابت</div></div>
+                <div style="background:rgba(0,119,182,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--ac2)">22</div><div style="font-size:10px;color:var(--txl)">حجز</div></div>
+              </div>
+              <div style="margin-top:8px"><div class="pg"><div class="pgb" style="background:var(--ok);width:18%"></div></div><div style="font-size:11px;color:var(--txl);margin-top:2px">نسبة التحويل: 18%</div></div>
+            </div>
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>حملة أبريل — مرضى تقويم</strong><span class="badge b-ok">منتهية</span></div>
+              <div style="font-size:12px;color:var(--txl);margin-bottom:8px">01/04/2026 | واتساب + SMS | 85 مريض</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center">
+                <div style="background:#f8fafc;border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700">85</div><div style="font-size:10px">أُرسلت</div></div>
+                <div style="background:rgba(46,204,113,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--ok)">79</div><div style="font-size:10px">وصلت</div></div>
+                <div style="background:rgba(52,152,219,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--inf)">28</div><div style="font-size:10px">استجابت</div></div>
+                <div style="background:rgba(0,119,182,.08);border-radius:6px;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--ac2)">19</div><div style="font-size:10px">حجز</div></div>
+              </div>
+            </div>
+            <div style="border:1px solid var(--bd);border-radius:8px;padding:12px;background:rgba(52,152,219,.03)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>حملة يونيو 2026</strong><span class="badge b-wn">مجدولة</span></div>
+              <div style="font-size:12px;color:var(--txl)">10/06/2026 09:00 ص | واتساب | 48 مريض</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 16: INACTIVE PATIENTS REPORT ═══ -->
+  <div id="report-inactive" class="screen">
+    <div class="ph"><div><h1>&#128100; تقرير المرضى غير النشطين</h1><p>مرضى لم يزوروا المركز منذ أكثر من 6 شهور</p></div>
+      <div class="pa"><button class="btn btn-o">&#128228; تصدير</button><button class="btn btn-p">&#128172; إرسال Recall للكل</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sc rd"><div class="si">&#128100;</div><div class="sn"><h3>287</h3><p>غير نشط +6 شهور</p></div></div>
+      <div class="sc or"><div class="si">&#128100;</div><div class="sn"><h3>142</h3><p>غير نشط +12 شهر</p></div></div>
+      <div class="sc pu"><div class="si">&#128100;</div><div class="sn"><h3>68</h3><p>غير نشط +24 شهر</p></div></div>
+      <div class="sc gr"><div class="si">&#128176;</div><div class="sn"><h3>186,000 ج</h3><p>إيرادات محتملة</p></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>قائمة المرضى غير النشطين</h3>
+        <div style="display:flex;gap:8px">
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>+6 شهور</option><option>+12 شهر</option><option>+24 شهر</option></select>
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الفروع</option><option>المعادي</option></select>
+          <select style="font-size:12px;border:1px solid var(--bd);border-radius:5px;padding:4px 8px;direction:rtl"><option>كل الخدمات</option><option>تقويم</option><option>زراعة</option></select>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <tr><th><input type="checkbox" style="width:14px"></th><th>المريض</th><th>الهاتف</th><th>الفرع</th><th>آخر زيارة</th><th>مدة الغياب</th><th>آخر علاج</th><th>المبلغ المتوقع</th><th>حالة Recall</th><th></th></tr>
+        <tr>
+          <td><input type="checkbox" style="width:14px"></td>
+          <td><strong>علي حسن عمر</strong></td><td>01233334567</td><td>المعادي</td><td>12/12/2025</td>
+          <td style="color:var(--er);font-weight:600">6 شهور</td><td>تقويم (جلسة 3/6)</td><td style="color:var(--ok)">2,400 ج</td>
+          <td><span class="badge b-sec">لم يُرسَل</span></td>
+          <td><button class="btn btn-sm btn-p" onclick="showToast('success','تم الإرسال','رسالة Recall أُرسلت لعلي حسن')">&#128172; Recall</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" style="width:14px"></td>
+          <td><strong>رانيا إبراهيم</strong></td><td>01566671234</td><td>الزمالك</td><td>05/11/2025</td>
+          <td style="color:var(--er);font-weight:600">7 شهور</td><td>تبييض ليزر</td><td style="color:var(--ok)">2,500 ج</td>
+          <td><span class="badge b-wn">لم يرد</span></td>
+          <td><button class="btn btn-sm btn-o">&#128222; اتصال</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" style="width:14px"></td>
+          <td><strong>هيثم سامي</strong></td><td>01099998888</td><td>مدينة نصر</td><td>01/09/2025</td>
+          <td style="color:var(--er);font-weight:600">9 شهور</td><td>حشو × 2</td><td style="color:var(--ok)">700 ج</td>
+          <td><span class="badge b-ok">رد &#10003;</span></td>
+          <td><button class="btn btn-sm btn-p">&#128197; حجز</button></td>
+        </tr>
+      </table></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd)">
+        <span style="font-size:13px;color:var(--txl)">تم تحديد 0 مريض</span>
+        <button class="btn btn-p" onclick="showToast('success','حملة Recall جماعية','سيتم إرسال رسائل لجميع المرضى المحددين')">&#128172; إرسال Recall للمحددين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 17: COMPLAINTS REPORT ═══ -->
+  <div id="report-complaints" class="screen">
+    <div class="ph"><div><h1>&#9888; تقرير الشكاوى</h1><p>تحليل شامل لجودة الخدمة</p></div>
+      <div class="pa"><button class="btn btn-o">&#128228; تصدير PDF</button></div>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+      <div class="sc rd"><div class="si">&#128308;</div><div class="sn"><h3>46</h3><p>هذا الشهر</p></div></div>
+      <div class="sc or"><div class="si">&#9201;</div><div class="sn"><h3>14 ساعة</h3><p>متوسط الحل</p></div></div>
+      <div class="sc gr"><div class="si">&#10003;</div><div class="sn"><h3>78%</h3><p>حُلت في 24 ساعة</p></div></div>
+      <div class="sc bl"><div class="si">&#11088;</div><div class="sn"><h3>4.1</h3><p>رضا بعد الحل</p></div></div>
+      <div class="sc pu"><div class="si">&#128202;</div><div class="sn"><h3>2.4</h3><p>شكوى / 100 موعد</p></div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ch"><h3>الشكاوى حسب النوع</h3></div>
+        <div class="cb">
+          <div class="hb-it"><div class="hb-lb"><span>&#9203; طويل الانتظار</span><span>14 (30%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--er);width:30%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>&#9834; جودة الخدمة</span><span>11 (24%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:24%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>&#128176; خلاف السعر</span><span>8 (17%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--inf);width:17%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>&#129529; النظافة</span><span>6 (13%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ac);width:13%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>&#129658; تعامل الطاقم</span><span>5 (11%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:#9b59b6;width:11%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>أخرى</span><span>2 (4%)</span></div><div class="hb-tr"><div class="hb-fl" style="background:#95a5a6;width:4%"></div></div></div>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><h3>الشكاوى حسب الفرع</h3></div>
+        <div class="cb">
+          <div class="hb-it"><div class="hb-lb"><span>فرع مدينة نصر</span><span style="color:var(--er)">21 شكوى</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--er);width:46%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>فرع المعادي</span><span style="color:var(--wn)">16 شكوى</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--wn);width:35%"></div></div></div>
+          <div class="hb-it"><div class="hb-lb"><span>فرع الزمالك</span><span style="color:var(--ok)">9 شكاوى</span></div><div class="hb-tr"><div class="hb-fl" style="background:var(--ok);width:20%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><h3>اتجاه الشكاوى الشهري</h3></div>
+      <div class="cb"><div class="bc">
+        <div class="bi"><div class="bv" style="color:var(--ok)">28</div><div class="bf" style="background:var(--ok);height:47%"></div><div class="bl2">يناير</div></div>
+        <div class="bi"><div class="bv" style="color:var(--ok)">32</div><div class="bf" style="background:var(--ok);height:53%"></div><div class="bl2">فبراير</div></div>
+        <div class="bi"><div class="bv" style="color:var(--wn)">41</div><div class="bf" style="background:var(--wn);height:68%"></div><div class="bl2">مارس</div></div>
+        <div class="bi"><div class="bv" style="color:var(--wn)">38</div><div class="bf" style="background:var(--wn);height:63%"></div><div class="bl2">أبريل</div></div>
+        <div class="bi"><div class="bv" style="color:var(--ok)">35</div><div class="bf" style="background:var(--ok);height:58%"></div><div class="bl2">مايو</div></div>
+        <div class="bi"><div class="bv" style="color:var(--er)">46</div><div class="bf" style="background:var(--er);height:77%"></div><div class="bl2">يونيو</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  </div><!-- end .pc -->
+</div><!-- end .main -->
+
+<!-- ═══════════════════════════════════════════
+     CTI — INCOMING CALL WIDGET (دائم الظهور)
+═══════════════════════════════════════════ -->
+<div id="cti-panel" style="position:fixed;bottom:20px;left:20px;width:340px;z-index:9999;display:none">
+  <!-- Incoming Call -->
+  <div id="cti-incoming" style="background:var(--sb);color:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.4);animation:cti-ring .5s infinite alternate">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="width:14px;height:14px;background:#25d366;border-radius:50%;animation:pulse 1s infinite"></div>
+      <span style="font-size:12px;color:rgba(255,255,255,.7)">&#128222; مكالمة واردة — سنترال الهاتف</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div id="cti-avatar" style="width:54px;height:54px;border-radius:50%;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex-shrink:0">أح</div>
+      <div>
+        <div id="cti-name" style="font-size:16px;font-weight:700">أحمد محمد سعيد</div>
+        <div id="cti-phone" style="font-size:13px;color:var(--ac);margin:2px 0">01012345678</div>
+        <div id="cti-note" style="font-size:12px;color:rgba(255,255,255,.6)">مريض نشط | تقويم — جلسة 4/6</div>
+      </div>
+    </div>
+    <!-- Quick Info -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:14px">
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:8px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:var(--ac)">14</div>
+        <div style="font-size:10px;opacity:.7">زيارة</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:8px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:var(--wn)">1,200 ج</div>
+        <div style="font-size:10px;opacity:.7">مستحق</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:8px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:var(--ok)">4.2 &#9733;</div>
+        <div style="font-size:10px;opacity:.7">تقييم</div>
+      </div>
+    </div>
+    <!-- Call Actions -->
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button onclick="answerCall()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:50px;padding:11px;font-size:13px;cursor:pointer;font-weight:600">&#128222; رد</button>
+      <button onclick="rejectCall()" style="flex:1;background:var(--er);color:#fff;border:none;border-radius:50px;padding:11px;font-size:13px;cursor:pointer;font-weight:600">&#128265; رفض</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button onclick="nav('pt-profile',null);closeCTI()" style="flex:1;background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:8px;padding:7px;font-size:12px;cursor:pointer">&#128100; ملف المريض</button>
+      <button onclick="nav('appts',null);closeCTI()" style="flex:1;background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:8px;padding:7px;font-size:12px;cursor:pointer">&#128197; حجز موعد</button>
+    </div>
+  </div>
+  <!-- Active Call Bar -->
+  <div id="cti-active" style="display:none;background:#1a3a1a;border-radius:14px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,.3)">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:10px;height:10px;background:#25d366;border-radius:50%;animation:pulse 1s infinite"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:#fff" id="cti-active-name">أحمد محمد سعيد</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.6)" id="cti-timer">00:00</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button id="cti-mute-btn" onclick="toggleMute()" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer">&#128263; كتم</button>
+        <button onclick="endCall()" style="background:var(--er);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;font-weight:600">&#128265; إنهاء</button>
+      </div>
+    </div>
+    <textarea placeholder="ملاحظات المكالمة..." style="width:100%;margin-top:10px;padding:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-size:12px;resize:none;height:60px;direction:rtl"></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <select style="flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:5px;font-size:11px;direction:rtl"><option>نتيجة المكالمة</option><option>حجز موعد</option><option>استفسار</option><option>شكوى</option><option>Lead جديد</option></select>
+      <button onclick="saveCall()" style="background:var(--ac2);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">&#10003; حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- CTI Demo Trigger Button -->
+<div style="position:fixed;bottom:20px;left:370px;z-index:9998">
+  <button onclick="triggerIncomingCall()" style="background:var(--pr);color:#fff;border:none;border-radius:50px;padding:10px 18px;font-size:12px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px">
+    <span style="width:8px;height:8px;background:#25d366;border-radius:50%;display:inline-block;animation:pulse 1s infinite"></span>
+    &#128222; محاكاة مكالمة واردة
+  </button>
+</div>
+
+<!-- ═══ NOTIFICATION CENTER ═══ -->
+<div id="notif-overlay" onclick="closeNotifPanel()" style="position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:8998;display:none"></div>
+<div id="notif-panel" style="position:fixed;top:0;left:0;width:380px;height:100vh;background:#fff;z-index:8999;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 24px rgba(0,0,0,.15);display:flex;flex-direction:column">
+  <div style="padding:20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--pr);color:#fff">
+    <div><h3 style="font-size:16px">&#128276; مركز الإشعارات</h3><small style="opacity:.7">8 إشعارات غير مقروءة</small></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="markAllRead()" style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:6px;padding:5px 10px;font-size:11px;cursor:pointer">&#10003; قراءة الكل</button>
+      <button onclick="closeNotifPanel()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">&#215;</button>
+    </div>
+  </div>
+  <!-- Filter Tabs -->
+  <div style="display:flex;border-bottom:1px solid var(--bd);padding:0 16px">
+    <div onclick="filterNotif('all',this)" class="ntab active-ntab" style="padding:10px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid var(--ac2);color:var(--ac2)">الكل <span style="background:var(--er);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px">8</span></div>
+    <div onclick="filterNotif('appt',this)" class="ntab" style="padding:10px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent;color:var(--txl)">مواعيد</div>
+    <div onclick="filterNotif('lead',this)" class="ntab" style="padding:10px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent;color:var(--txl)">Leads</div>
+    <div onclick="filterNotif('complaint',this)" class="ntab" style="padding:10px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent;color:var(--txl)">شكاوى</div>
+  </div>
+  <div id="notif-list" style="flex:1;overflow-y:auto;padding:8px 16px">
+    <!-- Unread -->
+    <div class="notif-it unread" data-type="complaint" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;background:rgba(231,76,60,.05);cursor:pointer" onclick="nav('complaints',null);closeNotifPanel()">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(231,76,60,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#128308;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">شكوى جديدة — عالية الأولوية</div><div style="font-size:12px;color:var(--txl);margin-top:2px">نهال إبراهيم | فرع مدينة نصر</div><div style="font-size:11px;color:var(--txl);margin-top:3px">قبل 10 دقائق</div></div>
+      <div style="width:8px;height:8px;background:var(--er);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+    </div>
+    <div class="notif-it unread" data-type="lead" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;background:rgba(243,156,18,.05);cursor:pointer" onclick="nav('leads',null);closeNotifPanel()">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(243,156,18,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#127919;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">Lead لم يُتابَع 72 ساعة</div><div style="font-size:12px;color:var(--txl);margin-top:2px">خالد عمر | زراعة أسنان</div><div style="font-size:11px;color:var(--txl);margin-top:3px">قبل 30 دقيقة</div></div>
+      <div style="width:8px;height:8px;background:var(--wn);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+    </div>
+    <div class="notif-it unread" data-type="appt" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;background:rgba(52,152,219,.05);cursor:pointer" onclick="nav('appts',null);closeNotifPanel()">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(52,152,219,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#128197;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">غياب مريض — علي حسن</div><div style="font-size:12px;color:var(--txl);margin-top:2px">موعد 10:30 ص مع د. مريم | المعادي</div><div style="font-size:11px;color:var(--txl);margin-top:3px">قبل ساعة</div></div>
+      <div style="width:8px;height:8px;background:var(--inf);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+    </div>
+    <div class="notif-it unread" data-type="complaint" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;background:rgba(231,76,60,.05);cursor:pointer">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(231,76,60,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#11088;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">تقييم 1 نجمة — يحتاج متابعة</div><div style="font-size:12px;color:var(--txl);margin-top:2px">نهال إبراهيم | د. كريم منصور</div><div style="font-size:11px;color:var(--txl);margin-top:3px">قبل ساعتين</div></div>
+      <div style="width:8px;height:8px;background:var(--er);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+    </div>
+    <div style="padding:6px 8px;font-size:11px;color:var(--txl);font-weight:600;margin-top:8px">قديمة — مقروءة</div>
+    <div class="notif-it" data-type="appt" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;opacity:.7;cursor:pointer">
+      <div style="width:38px;height:38px;border-radius:50%;background:#f0f4f8;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#128172;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">تم إرسال 42 تذكير تلقائي</div><div style="font-size:12px;color:var(--txl);margin-top:2px">مواعيد الغد — واتساب</div><div style="font-size:11px;color:var(--txl);margin-top:3px">أمس 8:00 م</div></div>
+    </div>
+    <div class="notif-it" data-type="lead" style="display:flex;gap:12px;padding:12px 8px;border-radius:8px;margin-bottom:4px;opacity:.7;cursor:pointer">
+      <div style="width:38px;height:38px;border-radius:50%;background:#f0f4f8;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#128100;</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">عمر فاروق — تحول إلى مريض</div><div style="font-size:12px;color:var(--txl);margin-top:2px">PT-CAI-2026-0094 | تقويم</div><div style="font-size:11px;color:var(--txl);margin-top:3px">أمس 2:30 م</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST NOTIFICATIONS ═══ -->
+<div id="toast-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none"></div>
+
+<!-- ═══ CLOSING TAGS ═══ -->
+<script src="app.js"></script>
+<script src="cti.js"></script>
+
+<!-- ═══ PURCHASE FOOTER + BADGE ═══ -->
+<style>
+.purchase-bar{position:fixed;bottom:0;left:0;right:0;z-index:8990;background:linear-gradient(90deg,#0a1628 0%,#1a3a5f 50%,#0a1628 100%);color:#fff;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -2px 20px rgba(0,0,0,.3);border-top:1px solid rgba(0,180,216,.3)}
+.purchase-bar .pb-left{display:flex;align-items:center;gap:12px}
+.purchase-bar .pb-icon{width:36px;height:36px;background:var(--ac);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.purchase-bar .pb-text{font-size:13px;opacity:.85;line-height:1.5}
+.purchase-bar .pb-text strong{color:var(--ac);font-size:14px}
+.purchase-bar .pb-cta{display:flex;align-items:center;gap:10px}
+.purchase-bar .pb-wa{display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;border:none;border-radius:50px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .2s}
+.purchase-bar .pb-wa:hover{background:#1da855;transform:scale(1.03)}
+.purchase-bar .pb-phone{font-size:13px;color:rgba(255,255,255,.7);font-family:monospace;letter-spacing:.5px;direction:ltr}
+.purchase-badge{position:fixed;top:65px;left:16px;z-index:8989;background:linear-gradient(135deg,#0077b6,#00b4d8);color:#fff;border-radius:12px;padding:8px 14px;font-size:11px;box-shadow:0 4px 16px rgba(0,119,182,.4);animation:badge-pulse 3s infinite;cursor:pointer;direction:rtl}
+.purchase-badge:hover{transform:scale(1.05)}
+@keyframes badge-pulse{0%,100%{box-shadow:0 4px 16px rgba(0,119,182,.4)}50%{box-shadow:0 4px 24px rgba(0,180,216,.7)}}
+.main{padding-bottom:56px}
+</style>
+
+<!-- Fixed Footer Bar -->
+<div class="purchase-bar">
+  <div class="pb-left">
+    <div class="pb-icon">🦷</div>
+    <div class="pb-text">
+      <strong>SmileCare CRM — نظام إدارة مراكز الأسنان</strong><br>
+      <span>نسخة تجريبية | لشراء النسخة الكاملة يرجى التواصل</span>
+    </div>
+  </div>
+  <div class="pb-cta">
+    <div>
+      <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:1px">للاستفسار والشراء</div>
+      <div class="pb-phone">م/ سامح التركي</div>
+    </div>
+    <a href="https://wa.me/00201117130846?text=أريد الاستفسار عن نظام SmileCare CRM" target="_blank" class="pb-wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      واتساب — 00201117130846
+    </a>
+  </div>
+</div>
+
+<!-- Floating Badge (top-left) -->
+<div class="purchase-badge" onclick="window.open('https://wa.me/00201117130846?text=أريد الاستفسار عن نظام SmileCare CRM','_blank')">
+  💼 للشراء: م/ سامح التركي
+</div></body>
+</html>
+
+
